@@ -31,7 +31,7 @@ public final class ModItems {
 			for (WeaponMaterial material : type.materials()) {
 				// registerItem gives the properties their registry id, which items need from 1.21.2.
 				DeferredItem<WeaponItem> item = ITEMS.registerItem(itemId(type, material),
-						properties -> new WeaponItem(type, material, properties));
+						properties -> new WeaponItem(type, material, material.fireResistant() ? properties.fireResistant() : properties));
 				byMaterial.put(material, item);
 				ALL.add(item);
 			}
