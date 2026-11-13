@@ -2,22 +2,32 @@ package net.firstwemine1.weaponry.ability;
 
 import com.google.common.collect.ImmutableList;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
 
 import net.firstwemine1.weaponry.combat.Motion;
 import net.firstwemine1.weaponry.item.WeaponAbility;
 import net.firstwemine1.weaponry.item.WeaponItem;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
  * Reach 5 (from stats). Too close: half damage against targets under 1.5 blocks away.
  * Brace: while sneaking and standing still, hits on targets charging at you (on foot or mounted)
- * do double damage and knock riders off their mounts.
+ * do double damage and knock riders off their mounts. After 0.25 s standing still while sneaking, the
+ * pike is planted: movement and jumping are locked until the player stops sneaking, switches items
+ * or mounts.
  */
 public class PikeAbility implements WeaponAbility {
 	private static final double TOO_CLOSE = 1.5;
@@ -27,12 +37,16 @@ public class PikeAbility implements WeaponAbility {
 	private static final double STILL_SPEED = 0.03;
 	/** Blocks per tick toward the braced player (2 blocks per second, a brisk mob walk). */
 	private static final double CHARGE_SPEED = 0.1;
+	/** Ticks of sneaking still before the pike is planted. */
+	static final int BRACE_DELAY = 5;
+	static final UUID BRACE_ID = UUID.fromString("7a3e91c4-0d52-4f8b-b6e3-1c9d4a2f8e02");
+	private static final Map<ServerPlayer, Integer> STILL_TICKS = new WeakHashMap<>();
 
 	@Override
 	public List<String> description() {
 		return ImmutableList.of(
 				"Too Close: half damage against targets under 1.5 blocks away",
-				"Brace (sneak still): charging targets take double damage and are dismounted");
+				"Brace (sneak still): plants the pike, so you can't move or jump until you stop sneaking; charging targets take double damage and are dismounted");
 	}
 
 	@Override
@@ -57,6 +71,58 @@ public class PikeAbility implements WeaponAbility {
 				SoundEvents.PLAYER_ATTACK_KNOCKBACK, attacker.getSoundSource(), 1.0f, 0.7f);
 		if (target.level instanceof ServerLevel) {
 			((ServerLevel) target.level).sendParticles(ParticleTypes.CRIT, target.getX(), target.getY(0.5), target.getZ(), 12, 0.3, 0.3, 0.3, 0.3);
+		}
+	}
+
+	/**
+	 * Brace lock, every server tick. Movement speed is a synced attribute, and the client moves the
+	 * player with it, so zeroing it on the server roots the player. There is no jump attribute in this
+	 * version: {@code LivingEntityMixin} cancels the jump while the brace modifier is on.
+	 */
+	static void tick(ServerPlayer player) {
+		boolean canBrace = WeaponItem.abilityOf(player.getMainHandItem()) instanceof PikeAbility
+				&& player.isShiftKeyDown()
+				&& !player.isPassenger()
+				&& !player.isSpectator()
+				&& !player.abilities.flying
+				&& player.isAlive();
+		if (!canBrace) {
+			STILL_TICKS.remove(player);
+			setBraced(player, false);
+			return;
+		}
+		if (isBraced(player)) {
+			return;
+		}
+		if (!player.isOnGround() || Motion.horizontalSpeed(player) >= STILL_SPEED) {
+			STILL_TICKS.remove(player);
+			return;
+		}
+		if (STILL_TICKS.merge(player, 1, Integer::sum) >= BRACE_DELAY) {
+			STILL_TICKS.remove(player);
+			setBraced(player, true);
+			player.level.playSound(null, player.getX(), player.getY(), player.getZ(),
+					SoundEvents.ARMOR_EQUIP_IRON, SoundSource.PLAYERS, 0.6f, 0.8f);
+		}
+	}
+
+	public static boolean isBraced(Player player) {
+		AttributeInstance movement = player.getAttribute(Attributes.MOVEMENT_SPEED);
+		return movement != null && movement.getModifier(BRACE_ID) != null;
+	}
+
+	private static void setBraced(Player player, boolean braced) {
+		if (braced == isBraced(player)) {
+			return;
+		}
+		AttributeInstance movement = player.getAttribute(Attributes.MOVEMENT_SPEED);
+		if (movement == null) {
+			return;
+		}
+		if (braced) {
+			movement.addTransientModifier(new AttributeModifier(BRACE_ID, "weaponry:pike_brace", -1.0, AttributeModifier.Operation.MULTIPLY_TOTAL));
+		} else {
+			movement.removeModifier(BRACE_ID);
 		}
 	}
 

@@ -96,3 +96,43 @@ publishing {
 		// retrieving dependencies.
 	}
 }
+
+// Scripted client check of the lance, pike brace and gauntlets: ./gradlew runClientE2E. It opens a game
+// window for about a minute and exits with status 1 if a check fails, so it isn't part of ./gradlew build.
+// The test lives in its own source set (src/e2e) and never goes into the mod jar.
+sourceSets {
+	e2e {
+		compileClasspath += main.compileClasspath + main.output
+		runtimeClasspath += main.runtimeClasspath + main.output
+	}
+}
+
+loom {
+	mods {
+		"weaponry-e2e" {
+			sourceSet sourceSets.e2e
+		}
+	}
+	runs {
+		clientE2E {
+			client()
+			name "Client E2E"
+			source sourceSets.e2e
+			runDir "build/run/clientE2E"
+			programArgs "--username", "Player1"
+			vmArg "-Dweaponry.clientE2E=true"
+			vmArg "-Dweaponry.e2eSuite=${project.findProperty('e2eSuite') ?: 'all'}"
+		}
+	}
+}
+
+afterEvaluate {
+	tasks.named("runClientE2E") {
+		def options = file("build/run/clientE2E/options.txt")
+		doFirst {
+			// Quiet, no first-launch screens, and a window in the background doesn't pause the game.
+			options.parentFile.mkdirs()
+			options.text = "pauseOnLostFocus:false\nsoundCategory_master:0.0\ntutorialStep:none\nskipMultiplayerWarning:true\n"
+		}
+	}
+}
