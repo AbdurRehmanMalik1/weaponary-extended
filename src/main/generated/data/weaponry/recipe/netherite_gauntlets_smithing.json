@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#minecraft:netherite_tool_materials",
+  "base": "weaponry:diamond_gauntlets",
+  "result": {
+    "id": "weaponry:netherite_gauntlets"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

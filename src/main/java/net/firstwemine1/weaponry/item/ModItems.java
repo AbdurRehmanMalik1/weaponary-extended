@@ -34,7 +34,7 @@ public final class ModItems {
 			for (WeaponMaterial material : type.materials()) {
 				// Properties need the registry key before the item is constructed.
 				ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Weaponry.id(itemId(type, material)));
-				WeaponItem item = new WeaponItem(type, material, new Item.Properties().setId(key));
+				WeaponItem item = new WeaponItem(type, material, material.fireResistant() ? new Item.Properties().setId(key).fireResistant() : new Item.Properties().setId(key));
 				Registry.register(BuiltInRegistries.ITEM, key, item);
 				byMaterial.put(material, item);
 				ALL.add(item);

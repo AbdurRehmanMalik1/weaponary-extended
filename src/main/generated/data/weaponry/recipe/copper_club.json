@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": "#minecraft:copper_tool_materials",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " M",
+    "S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "weaponry:copper_club"
+  }
+}
