@@ -1,9 +1,9 @@
 # Weaponry (NeoForge 1.21.1)
 
 NeoForge mod for Minecraft **1.21.1** (NeoForge 21.1.238, Java 21). It adds 22 melee weapons, 21 of them in
-5 material tiers. The rope dart is a utility weapon, so it comes in one version only (`weaponry:rope_dart`, iron).
-That makes 106 weapon items, plus four bows (see [Bows](#bows)). Every weapon but the gauntlets has its own
-abilities (see [Abilities](#abilities)); the gauntlets are just fast and light.
+6 material tiers. The rope dart is a utility weapon, so it comes in one version only (`weaponry:rope_dart`, iron).
+That makes 127 weapon items, plus four bows (see [Bows](#bows)). Every weapon has its own
+abilities (see [Abilities](#abilities)).
 
 Ported from the `fabric/1.21.1` branch; the gameplay is the same. See [NeoForge notes](#neoforge-notes) for how the
 Fabric-only parts are done here.
@@ -40,9 +40,9 @@ Fabric-only parts are done here.
 | Rope Dart | −2 | 1.6 | 4.5 | 0.75 | |
 
 The last 12 (rapier to rope dart) are newer: their stats are a first pass and their textures are the tentative
-designs from `pixel-art`. All but the gauntlets have abilities (`../pixel-art/weaponry/docs/new-weapon-abilities.md`).
+designs from `pixel-art`. Their abilities are planned in `../pixel-art/weaponry/docs/new-weapon-abilities.md`.
 
-Tiers are wooden, stone, iron, golden and diamond (the rope dart is iron only; see `WeaponType.materials()`). Damage bonus, enchantability, repair item and base
+Tiers are wooden, stone, iron, golden, diamond and netherite (the rope dart is iron only; see `WeaponType.materials()`). Damage bonus, enchantability, repair item and base
 durability all come from the vanilla tier. Source: `../pixel-art/weaponry/docs/weapon-stats.md`.
 
 \* Needs both hands. While it's in the main hand, whatever is in the off hand (a shield, a torch...) is moved
@@ -63,8 +63,8 @@ Each ability's name (in bold) is also the first word of its in-game tooltip line
 | Sabre | **Cavalry:** +2 damage while mounted. | **Riposte:** use to parry for 0.5 s (1 s cooldown). Parrying a frontal melee hit cancels it, and your next hit within 3 s is a guaranteed crit. |
 | Scimitar | **Draw Cut:** full-charge, grounded, non-sprinting hits sweep, with about 1.5× the vanilla sweep area. Everything the sweep hits, the main target included, gets **Bleed**. | |
 | Spear | Reach 4. **Charge:** +1 damage on a sprinting hit. | **Throw:** hold use (at least 0.5 s) and release. Melee damage +2. It drops where it lands; pick it up again. |
-| Pike | Reach 5. **Too Close:** half damage against targets under 1.5 blocks away. | **Brace:** sneak and stand still. Hits on targets charging at you (2+ blocks/s, on foot or mounted) do double damage and dismount riders. |
-| Lance | **Stiff Grip:** no critical hits. | **Couched Charge:** hit while riding a mount moving at 4+ blocks/s. Bonus damage = 0.8 × mount speed (blocks/s), max +15, plus heavy knockback and the target is dismounted. Costs 3 durability. |
+| Pike | Reach 5. **Too Close:** half damage against targets under 1.5 blocks away. | **Brace:** sneak and stand still. Hits on targets charging at you (2+ blocks/s, on foot or mounted) do double damage and dismount riders. After 0.25 s of sneaking still on the ground the pike is planted: you can't move or jump until you stop sneaking, switch items or mount (knockback still moves you). |
+| Lance | **Stiff Grip:** no critical hits. **Heavy Shaft:** on foot, attack speed drops from 0.8 to 0.6; mounted, it's back to 0.8. | **Couched Charge:** hit while riding a mount moving at 4+ blocks/s. Bonus damage = 0.8 × mount speed (blocks/s), max +15, plus heavy knockback and the target is dismounted. Costs 3 durability. |
 | Halberd | Reach 4. **Shield Breaker:** disables shields like an axe. | **Hook:** use on a target in reach (2 s cooldown, 1 durability). Pulls it toward you, pulls it off its mount, and knocks a raised shield aside. |
 | Hatchet | **Shield Breaker:** disables shields. Mines wood at axe speed and takes Efficiency, Fortune and Silk Touch. | **Throw:** like the spear, but short range and spinning. Melee damage +1. |
 | War Hammer | **Armor Crush:** ignores 50% of the target's armor. **Stagger:** full-charge hits cause **Stagger** for 1 s. | **Overhead Smash:** a full-charge hit while sneaking knocks back everything within 2.5 blocks of the target, and everything it hits (target included) gets **Stun** for 0.75 s. |
@@ -79,6 +79,7 @@ Each ability's name (in bold) is also the first word of its in-game tooltip line
 | Greatsword | **Broad Swing:** +1 knockback. Full-charge, grounded, non-sprinting hits make a vanilla-sized sweep (vanilla sweep damage). | |
 | Glaive | **Arc:** full-charge, grounded, non-sprinting hits make a vanilla-sized sweep (vanilla sweep damage). | |
 | Scythe | **Reap:** full-charge, grounded, non-sprinting hits sweep with about 1.5× the vanilla area, dealing half the hit's full-charge damage to everything swept. | |
+| Gauntlets | **Combo:** each full-charge hit within 1 s of the last adds +0.5 damage to the next, up to +2 (four stacks). Any target counts; a weak hit or a 1 s gap resets it. Gold: +0.75 per stack, up to +3. | |
 | Mace | **Flanged Head:** ignores 25% of the target's armor. **Daze:** full-charge hits have a 15% chance to cause **Daze** for 2 s. | |
 
 The greatsword, glaive and scythe sweeps only reach as far as the weapon does (vanilla: 3 blocks for a sword), so the
@@ -89,7 +90,7 @@ Material twists:
 - **Wooden:** half the armor crush (war hammer and mace); Bleed lasts 2 s.
 - **Stone:** +1 knockback on the club, war hammer and mace.
 - **Golden:** ability numbers × 1.5 (bonus damage, effect durations, daze chance, hook pull, smash knockback, armor crush,
-  flail shield pass-through 75% and wind-up +1.5 per step, morning star armor wear ×2.5, sweep damage).
+  flail shield pass-through 75% and wind-up +1.5 per step, morning star armor wear ×2.5, sweep damage, gauntlets combo).
 - **Diamond:** +1 throw damage; Bleed lasts 6 s.
 
 Status effects (`effect/ModEffects`), each with its own icon:
@@ -106,7 +107,9 @@ copies them to `textures/mob_effect/` with a 1 px transparent border, because th
 Bleed damage uses the `weaponry:bleed` damage type (`data/weaponry/damage_type/`), tagged to bypass armor and
 hit cooldown.
 
-Also not done yet: the lance's "−1 speed tier on foot" (it is already the slowest weapon), and the brace doesn't lock movement.
+The lance's Heavy Shaft and the pike's brace lock are transient player attribute modifiers (attack speed; movement speed
+and jump strength), set and cleared by the server every tick. Those attributes sync to the client, which is what moves the
+player, so no client code is involved.
 
 ## Bows
 
@@ -177,6 +180,8 @@ Weaponry is a fan-made mod. It is not affiliated with or endorsed by Mojang Stud
 The material is planks, stone tool materials, iron ingot, gold ingot or diamond. The wooden club uses a **log**, and the
 rope dart (iron only) always takes an iron ingot.
 
+Netherite weapons are made like vanilla netherite tools: at a smithing table from the diamond version, with a netherite upgrade smithing template, a netherite ingot. They float in lava and don't burn.
+
 ```
 Dagger   Sabre    Scimitar  Spear    Pike     Lance    Halberd  Hatchet  War Hammer  Club
 M        ..M      .MM       ..M      .MM      ..M      MMM      MM       MMM         .M
@@ -212,15 +217,17 @@ MS.      S.          .S.         .S.         .S.       S..     ..S     S..   S..
 
 ## Testing
 
-Two automated checks cover the crossbows:
+One automated check covers the new netherite weapons, the lance, the pike brace and the gauntlets
+(`-Pe2eSuite=materials` runs only the new-material check):
 
 ```
-./gradlew runGameTest    # server game tests (src/gametest, CrossbowGameTest); also part of ./gradlew build
-./gradlew runClientE2E   # scripts a real client through the keys, frames and tooltips (CrossbowClientE2E)
+./gradlew runClientE2E   # scripts a real client and its integrated server (src/e2e, MeleeClientE2E)
 ```
 
-`runClientE2E` opens a game window for about a minute, so it isn't part of `build`. It saves a screenshot of each pose to
-`build/run/clientE2E/screenshots`, since the pose itself is only checked by looking at it.
+It opens a game window for about a minute and exits with status 1 if a check fails, so it isn't part of `build`. It
+walks and jumps with the real keys against the brace, reads the attack speed the client sees with a lance on foot and
+mounted, checks the tooltips, and measures the gauntlets' combo damage on the integrated server. This version has no
+game-test setup, so the crossbows and the other weapons have no automated checks here.
 
 For playing by hand, `config/weaponry.json` (written on first launch):
 
@@ -229,7 +236,7 @@ For playing by hand, `config/weaponry.json` (written on first launch):
 ```
 
 When `testChest` is on, every world load places a row of named double chests ("Weaponry Test Chest",
-"Weaponry Test Chest 2", ...) starting 2 blocks east of world spawn, holding one of each of the 106 weapons, 4 bows and 2 crossbows (54 per chest), then a chest of arrows.
+"Weaponry Test Chest 2", ...) starting 2 blocks east of world spawn, holding one of each of the 127 weapons, 4 bows and 2 crossbows (54 per chest), then a chest of arrows.
 Later launches refill those same chests and clear anything else in them. It defaults
 to **on in the dev environment** (`runClient`/`runServer`, config in `run/config/`) and **off** in a normally
 installed jar, so the code can stay in releases. Weapons have durability, so they stack to 1 and each chest slot holds one weapon.
