@@ -6,13 +6,16 @@ import net.firstwemine1.weaponry.bow.BowType;
 import net.firstwemine1.weaponry.bow.ModBows;
 import net.firstwemine1.weaponry.crossbow.ModCrossbows;
 import net.firstwemine1.weaponry.item.ModItems;
+import net.firstwemine1.weaponry.Weaponry;
 import net.firstwemine1.weaponry.item.WeaponItem;
+import net.firstwemine1.weaponry.item.WeaponMaterial;
 import net.firstwemine1.weaponry.item.WeaponType;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.UpgradeRecipeBuilder;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -34,6 +37,10 @@ public class WeaponRecipeProvider extends FabricRecipeProvider {
 	@Override
 	protected void generateRecipes(Consumer<FinishedRecipe> output) {
 		for (WeaponItem item : ModItems.all()) {
+			if (item.material() == WeaponMaterial.NETHERITE) {
+				netheriteUpgrade(output, item);
+				continue;
+			}
 			ShapedRecipeBuilder builder = ShapedRecipeBuilder.shaped(item);
 			for (String row : pattern(item)) {
 				builder.pattern(row);
@@ -59,6 +66,14 @@ public class WeaponRecipeProvider extends FabricRecipeProvider {
 		}
 		bows(output);
 		crossbows(output);
+	}
+
+	/** Netherite weapons are smithed from the diamond version, like vanilla's netherite tools. */
+	private static void netheriteUpgrade(Consumer<FinishedRecipe> output, WeaponItem item) {
+		WeaponItem diamond = ModItems.get(item.type(), WeaponMaterial.DIAMOND);
+		UpgradeRecipeBuilder.smithing(Ingredient.of(diamond), Ingredient.of(Items.NETHERITE_INGOT), item)
+				.unlocks("has_netherite_ingot", has(Items.NETHERITE_INGOT))
+				.save(output, Weaponry.id(ModItems.itemId(item.type(), item.material()) + "_smithing"));
 	}
 
 	private static void crossbows(Consumer<FinishedRecipe> output) {
@@ -147,6 +162,7 @@ public class WeaponRecipeProvider extends FabricRecipeProvider {
 			case IRON -> MaterialInput.of(Items.IRON_INGOT);
 			case GOLDEN -> MaterialInput.of(Items.GOLD_INGOT);
 			case DIAMOND -> MaterialInput.of(Items.DIAMOND);
+			case NETHERITE -> throw new IllegalStateException("netherite weapons are smithed, not crafted");
 		};
 	}
 }
