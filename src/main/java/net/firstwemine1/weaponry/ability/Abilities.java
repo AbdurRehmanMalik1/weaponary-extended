@@ -32,7 +32,11 @@ public final class Abilities {
 		NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> {
 			MinecraftServer server = event.getServer();
 			Motion.tick(server);
-			server.getPlayerList().getPlayers().forEach(TwoHanded::tick);
+			server.getPlayerList().getPlayers().forEach(player -> {
+				TwoHanded.tick(player);
+				LanceAbility.tick(player);
+				PikeAbility.tick(player);
+			});
 			HookSwordAbility.tick(server);
 		});
 		// The sabre parry: cancel a frontal melee hit on a parrying player before it does anything.
