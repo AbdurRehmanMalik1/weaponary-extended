@@ -1,5 +1,6 @@
 package net.firstwemine1.weaponry.ability;
 
+import net.minecraftforge.event.entity.living.LivingEvent;
 import net.firstwemine1.weaponry.combat.Motion;
 import net.firstwemine1.weaponry.entity.RopeDart;
 import net.firstwemine1.weaponry.item.ModItems;
@@ -32,7 +33,11 @@ public final class Abilities {
 			if (event.phase == TickEvent.Phase.END) {
 				MinecraftServer server = event.getServer();
 				Motion.tick(server);
-				server.getPlayerList().getPlayers().forEach(TwoHanded::tick);
+				server.getPlayerList().getPlayers().forEach(player -> {
+					TwoHanded.tick(player);
+					LanceAbility.tick(player);
+					PikeAbility.tick(player);
+				});
 				HookSwordAbility.tick(server);
 			}
 		});
@@ -47,6 +52,15 @@ public final class Abilities {
 		MinecraftForge.EVENT_BUS.addListener((LivingAttackEvent event) -> {
 			if (!event.getEntity().level().isClientSide()) {
 				RopeDart.onDamage(event.getEntity(), event.getSource(), event.getAmount());
+			}
+		});
+
+		// Pike brace: no jumping. The event fires on the client too, where the jump happens; the brace
+		// modifier reaches it with the synced movement speed attribute.
+		MinecraftForge.EVENT_BUS.addListener((LivingEvent.LivingJumpEvent event) -> {
+			if (event.getEntity() instanceof Player player && PikeAbility.isBraced(player)) {
+				Vec3 motion = player.getDeltaMovement();
+				player.setDeltaMovement(motion.x, 0, motion.z);
 			}
 		});
 

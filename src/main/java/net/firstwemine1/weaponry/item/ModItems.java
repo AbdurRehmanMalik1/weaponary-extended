@@ -31,7 +31,7 @@ public final class ModItems {
 			Map<WeaponMaterial, RegistryObject<WeaponItem>> byMaterial = new EnumMap<>(WeaponMaterial.class);
 			for (WeaponMaterial material : type.materials()) {
 				RegistryObject<WeaponItem> item = ITEMS.register(itemId(type, material),
-						() -> new WeaponItem(type, material, new Item.Properties()));
+						() -> new WeaponItem(type, material, material.fireResistant() ? new Item.Properties().fireResistant() : new Item.Properties()));
 				byMaterial.put(material, item);
 				ALL.add(item);
 			}
