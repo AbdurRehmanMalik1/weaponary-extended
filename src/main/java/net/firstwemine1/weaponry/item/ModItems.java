@@ -41,7 +41,7 @@ public final class ModItems {
 		for (WeaponType type : WeaponType.values()) {
 			Map<WeaponMaterial, WeaponItem> byMaterial = new EnumMap<>(WeaponMaterial.class);
 			for (WeaponMaterial material : type.materials()) {
-				WeaponItem item = new WeaponItem(type, material, new Item.Properties().tab(tab));
+				WeaponItem item = new WeaponItem(type, material, material.fireResistant() ? new Item.Properties().tab(tab).fireResistant() : new Item.Properties().tab(tab));
 				Registry.register(Registry.ITEM, Weaponry.id(itemId(type, material)), item);
 				byMaterial.put(material, item);
 				ALL.add(item);
