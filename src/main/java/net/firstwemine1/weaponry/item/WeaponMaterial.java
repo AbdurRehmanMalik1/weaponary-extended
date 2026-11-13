@@ -11,15 +11,17 @@ import net.minecraft.item.ItemTier;
  * have weaker durability but stronger abilities. The other twists (wooden armor crush, stone
  * knockback, diamond throw damage) live in the abilities that use them.
  *
- * <p>To add a tier (e.g. netherite): add a constant here, a texture per weapon under
- * {@code textures/item/}, and a crafting/smithing entry in the recipe provider.
+ * <p>To add a tier: add a constant here, a texture per weapon under {@code textures/item/}, and a
+ * crafting or smithing entry in the recipes.
  */
 public enum WeaponMaterial {
 	WOODEN("wooden", "Wooden", ItemTier.WOOD),
 	STONE("stone", "Stone", ItemTier.STONE),
 	IRON("iron", "Iron", ItemTier.IRON),
 	GOLDEN("golden", "Golden", ItemTier.GOLD),
-	DIAMOND("diamond", "Diamond", ItemTier.DIAMOND);
+	DIAMOND("diamond", "Diamond", ItemTier.DIAMOND),
+	/** Smithed from the diamond version, like vanilla; fire-resistant (see {@link #fireResistant()}). */
+	NETHERITE("netherite", "Netherite", ItemTier.NETHERITE);
 
 	private final String id;
 	private final String displayName;
@@ -41,6 +43,11 @@ public enum WeaponMaterial {
 
 	public IItemTier tier() {
 		return tier;
+	}
+
+	/** Netherite weapons float in lava and don't burn, like vanilla's. */
+	public boolean fireResistant() {
+		return this == NETHERITE;
 	}
 
 	/** Multiplier for ability numbers (bonus damage, effect durations, chances, pull strength). */

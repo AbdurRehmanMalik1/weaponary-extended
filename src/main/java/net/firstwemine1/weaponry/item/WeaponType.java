@@ -7,6 +7,7 @@ import net.firstwemine1.weaponry.ability.BattleAxeAbility;
 import net.firstwemine1.weaponry.ability.ClubAbility;
 import net.firstwemine1.weaponry.ability.DaggerAbility;
 import net.firstwemine1.weaponry.ability.FlailAbility;
+import net.firstwemine1.weaponry.ability.GauntletsAbility;
 import net.firstwemine1.weaponry.ability.GlaiveAbility;
 import net.firstwemine1.weaponry.ability.GreatswordAbility;
 import net.firstwemine1.weaponry.ability.HalberdAbility;
@@ -50,7 +51,7 @@ public enum WeaponType {
 	HATCHET("hatchet", "Hatchet", 1, 1.1f, 2.75, 1.0f, false, new HatchetAbility()),
 	WAR_HAMMER("war_hammer", "War Hammer", 3, 0.7f, 3.0, 1.5f, true, new WarHammerAbility()),
 	CLUB("club", "Club", -1, 1.2f, 3.0, 1.5f, false, new ClubAbility()),
-	// Newer weapons (pixel-art/weaponry/docs/new-weapon-abilities.md). The gauntlets have stats only.
+	// Newer weapons (pixel-art/weaponry/docs/new-weapon-abilities.md).
 	RAPIER("rapier", "Rapier", -1, 2.0f, 3.25, 0.8f, false, new RapierAbility()),
 	HOOK_SWORD("hook_sword", "Hook Sword", -1, 1.8f, 3.0, 1.0f, false, new HookSwordAbility()),
 	GREATSWORD("greatsword", "Greatsword", 3, 0.9f, 3.5, 1.3f, true, new GreatswordAbility()),
@@ -61,7 +62,7 @@ public enum WeaponType {
 	MACE("mace", "Mace", 1, 1.1f, 3.0, 1.5f, false, new MaceAbility()),
 	MORNING_STAR("morning_star", "Morning Star", 2, 1.0f, 3.0, 1.25f, false, new MorningStarAbility()),
 	FLAIL("flail", "Flail", 3, 0.8f, 3.0, 1.0f, false, new FlailAbility()),
-	GAUNTLETS("gauntlets", "Gauntlets", -3, 3.0f, 2.5, 1.0f, false),
+	GAUNTLETS("gauntlets", "Gauntlets", -3, 3.0f, 2.5, 1.0f, false, new GauntletsAbility()),
 	ROPE_DART("rope_dart", "Rope Dart", -2, 1.6f, 4.5, 0.75f, false, new RopeDartAbility());
 
 	private static final List<WeaponMaterial> EVERY_TIER = ImmutableList.copyOf(WeaponMaterial.values());
