@@ -7,6 +7,7 @@ import net.firstwemine1.weaponry.bow.ModBows;
 import net.firstwemine1.weaponry.crossbow.ModCrossbows;
 import net.firstwemine1.weaponry.item.ModItems;
 import net.firstwemine1.weaponry.item.WeaponItem;
+import net.firstwemine1.weaponry.item.WeaponMaterial;
 import net.firstwemine1.weaponry.item.WeaponType;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -52,6 +53,11 @@ public class WeaponRecipeProvider extends FabricRecipeProvider {
 			@Override
 			public void buildRecipes() {
 				for (WeaponItem item : ModItems.all()) {
+					if (item.material() == WeaponMaterial.NETHERITE) {
+						// Smithed from the diamond version, like vanilla's netherite tools.
+						netheriteSmithing(ModItems.get(item.type(), WeaponMaterial.DIAMOND), RecipeCategory.COMBAT, item);
+						continue;
+					}
 					ShapedRecipeBuilder builder = shaped(RecipeCategory.COMBAT, item);
 					for (String row : pattern(item)) {
 						builder.pattern(row);
@@ -131,6 +137,8 @@ public class WeaponRecipeProvider extends FabricRecipeProvider {
 					case IRON -> of(Items.IRON_INGOT);
 					case GOLDEN -> of(Items.GOLD_INGOT);
 					case DIAMOND -> of(Items.DIAMOND);
+					case COPPER -> of(ItemTags.COPPER_TOOL_MATERIALS, "copper_tool_materials");
+					case NETHERITE -> throw new IllegalStateException("netherite weapons are smithed, not crafted");
 				};
 			}
 		};
