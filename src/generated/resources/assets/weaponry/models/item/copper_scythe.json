@@ -1,0 +1,6 @@
+{
+  "parent": "weaponry:item/handheld_mirrored",
+  "textures": {
+    "layer0": "weaponry:item/copper_scythe"
+  }
+}

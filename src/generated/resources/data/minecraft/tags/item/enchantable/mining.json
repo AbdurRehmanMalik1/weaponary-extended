@@ -2,13 +2,17 @@
   "values": [
     "weaponry:wooden_hatchet",
     "weaponry:stone_hatchet",
+    "weaponry:copper_hatchet",
     "weaponry:iron_hatchet",
     "weaponry:golden_hatchet",
     "weaponry:diamond_hatchet",
+    "weaponry:netherite_hatchet",
     "weaponry:wooden_war_pick",
     "weaponry:stone_war_pick",
+    "weaponry:copper_war_pick",
     "weaponry:iron_war_pick",
     "weaponry:golden_war_pick",
-    "weaponry:diamond_war_pick"
+    "weaponry:diamond_war_pick",
+    "weaponry:netherite_war_pick"
   ]
 }
