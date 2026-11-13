@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smithing",
+  "addition": {
+    "item": "minecraft:netherite_ingot"
+  },
+  "base": {
+    "item": "weaponry:diamond_halberd"
+  },
+  "result": {
+    "item": "weaponry:netherite_halberd"
+  }
+}
