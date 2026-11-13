@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import net.firstwemine1.weaponry.ability.PikeAbility;
 import net.firstwemine1.weaponry.bow.HorseBowAbility;
 import net.firstwemine1.weaponry.item.WeaponItem;
 import net.minecraft.sounds.SoundEvents;
@@ -11,6 +12,9 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.Inject;
+import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
@@ -87,5 +91,13 @@ abstract class LivingEntityMixin {
 			return attacker;
 		}
 		return null;
+	}
+
+	/** A braced pike-wielder can't jump. Runs on the client too: the brace modifier is synced with the attribute. */
+	@Inject(method = "jumpFromGround", at = @At("HEAD"), cancellable = true)
+	private void weaponry$bracedNoJump(CallbackInfo ci) {
+		if ((Object) this instanceof Player player && PikeAbility.isBraced(player)) {
+			ci.cancel();
+		}
 	}
 }
