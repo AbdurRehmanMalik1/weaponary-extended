@@ -139,3 +139,39 @@ sourceSets.each {
     it.output.resourcesDir = dir
     it.java.destinationDirectory = dir
 }
+// Scripted client check of the lance, pike brace and gauntlets: ./gradlew runClientE2E. It opens a game
+// window for about a minute and exits with status 1 if a check fails. The test lives in its own source set
+// (src/e2e), joins the mod only in this run, and never goes into the mod jar.
+sourceSets {
+    e2e {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+minecraft {
+    runs {
+        clientE2E {
+            parent runs.client
+            workingDirectory project.file('build/run/clientE2E')
+            args '--username', 'Player1'
+            property 'weaponry.clientE2E', 'true'
+            property 'weaponry.e2eSuite', (project.findProperty('e2eSuite') ?: 'all').toString()
+            mods {
+                weaponry {
+                    source sourceSets.main
+                    source sourceSets.e2e
+                }
+            }
+        }
+    }
+}
+
+tasks.matching { it.name == 'runClientE2E' }.configureEach {
+    def options = file('build/run/clientE2E/options.txt')
+    doFirst {
+        // Quiet, no first-launch screens, and a window in the background doesn't pause the game.
+        options.parentFile.mkdirs()
+        options.text = "pauseOnLostFocus:false\nsoundCategory_master:0.0\ntutorialStep:none\nskipMultiplayerWarning:true\n"
+    }
+}
