@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#minecraft:netherite_tool_materials",
+  "base": "weaponry:diamond_lance",
+  "result": {
+    "id": "weaponry:netherite_lance"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

@@ -16,6 +16,7 @@ import net.firstwemine1.weaponry.crossbow.RapidCrossbowItem;
 import net.firstwemine1.weaponry.item.ModComponents;
 import net.firstwemine1.weaponry.item.ModItems;
 import net.firstwemine1.weaponry.item.WeaponItem;
+import net.firstwemine1.weaponry.item.WeaponMaterial;
 import net.firstwemine1.weaponry.item.WeaponType;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -34,6 +35,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.equine.Horse;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -46,6 +51,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * What server game tests can't reach: the real attack and use keys, the client mixins, the item model
@@ -143,6 +149,7 @@ public class CrossbowClientE2E implements ClientModInitializer {
 		tooltips();
 		heavyFrames();
 		sounds();
+		meleeAbilities();
 		run("back to first person", () -> client.options.setCameraType(CameraType.FIRST_PERSON));
 	}
 
@@ -167,6 +174,124 @@ public class CrossbowClientE2E implements ClientModInitializer {
 		run("press hotbar 1", () -> press(client.options.keyHotbarSlots[0]));
 		pause(3);
 		run("let go", () -> release(client.options.keyHotbarSlots[0]));
+	}
+
+	/**
+	 * The pike's brace lock and the lance's Heavy Shaft, as the real client feels them: the server sets
+	 * the attributes, the client has to receive them and move (or not) the player with them.
+	 */
+	private void meleeAbilities() {
+		Vec3[] start = new Vec3[1];
+
+		// Pike: a control walk first, so "didn't move" below can't pass just because keys do nothing.
+		give(new ItemStack(ModItems.get(WeaponType.PIKE, WeaponMaterial.IRON)));
+		recenter();
+		pause(10);
+		run("pike tooltip", () -> check(tooltip().contains("Brace (sneak still): plants the pike"), "pike tooltip names the brace lock:\n" + tooltip()));
+		run("control: walk left", () -> {
+			start[0] = client.player.position();
+			hold(client.options.keyLeft);
+		});
+		pause(8);
+		run("control: the player walked", () -> {
+			release(client.options.keyLeft);
+			check(horizontal(client.player.position(), start[0]) > 0.3, "control: holding left moves the player, moved "
+					+ horizontal(client.player.position(), start[0]));
+		});
+		recenter();
+		pause(10);
+		run("sneak", () -> hold(client.options.keyShift));
+		pause(15);
+		run("braced", () -> {
+			check(client.player.getAttributeValue(Attributes.MOVEMENT_SPEED) == 0, "client movement speed 0 while braced, was "
+					+ client.player.getAttributeValue(Attributes.MOVEMENT_SPEED));
+			check(client.player.getAttributeValue(Attributes.JUMP_STRENGTH) == 0, "client jump strength 0 while braced");
+			start[0] = client.player.position();
+			hold(client.options.keyLeft);
+			hold(client.options.keyJump);
+		});
+		pause(20);
+		run("braced player didn't move or jump", () -> {
+			release(client.options.keyLeft);
+			release(client.options.keyJump);
+			Vec3 now = client.player.position();
+			check(horizontal(now, start[0]) < 0.05, "braced player moved " + horizontal(now, start[0]) + " blocks");
+			check(now.y - start[0].y < 0.05, "braced player jumped " + (now.y - start[0].y) + " blocks");
+		});
+		run("stand up", () -> release(client.options.keyShift));
+		pause(5);
+		run("walk after bracing", () -> {
+			check(client.player.getAttributeValue(Attributes.MOVEMENT_SPEED) > 0, "movement speed back after standing up");
+			start[0] = client.player.position();
+			hold(client.options.keyLeft);
+		});
+		pause(8);
+		run("the player walks again", () -> {
+			release(client.options.keyLeft);
+			check(horizontal(client.player.position(), start[0]) > 0.3, "player walks again after the brace, moved "
+					+ horizontal(client.player.position(), start[0]));
+		});
+		recenter();
+
+		// Lance: the real client applies the item's own speed too, so this is the full 0.8 -> 0.6.
+		give(new ItemStack(ModItems.get(WeaponType.LANCE, WeaponMaterial.IRON)));
+		pause(10);
+		run("lance tooltip", () -> check(tooltip().contains("Heavy Shaft: slower attacks on foot"), "lance tooltip names Heavy Shaft:\n" + tooltip()));
+		run("lance on foot", () -> {
+			double speed = client.player.getAttributeValue(Attributes.ATTACK_SPEED);
+			check(Math.abs(speed - 0.6) < 1.0e-4, "lance attack speed on foot 0.6, was " + speed);
+			check(Math.abs(client.player.getCurrentItemAttackStrengthDelay() - 20 / 0.6f) < 0.01f,
+					"attack cooldown 1.67 s on foot, was " + client.player.getCurrentItemAttackStrengthDelay() / 20 + " s");
+		});
+		run("mount a horse", () -> withServerPlayer(player -> {
+			Horse horse = EntityType.HORSE.create(player.level(), EntitySpawnReason.COMMAND);
+			horse.snapTo(player.getX(), player.getY(), player.getZ(), 0, 0);
+			horse.setNoAi(true);
+			horse.setTamed(true);
+			player.level().addFreshEntity(horse);
+			player.startRiding(horse, true, true);
+		}));
+		pause(10);
+		run("lance mounted", () -> {
+			check(client.player.isPassenger(), "control: the client sees the player riding");
+			double speed = client.player.getAttributeValue(Attributes.ATTACK_SPEED);
+			check(Math.abs(speed - 0.8) < 1.0e-4, "lance attack speed mounted 0.8, was " + speed);
+		});
+		run("dismount", () -> withServerPlayer(player -> {
+			var horse = player.getVehicle();
+			player.stopRiding();
+			if (horse != null) {
+				horse.discard();
+			}
+		}));
+		recenter();
+		pause(10);
+		run("lance on foot again", () -> check(Math.abs(client.player.getAttributeValue(Attributes.ATTACK_SPEED) - 0.6) < 1.0e-4,
+				"lance attack speed back to 0.6 after dismounting"));
+
+		// Gauntlets: Combo is server-side damage (covered by the game tests); here, the tooltip.
+		give(new ItemStack(ModItems.get(WeaponType.GAUNTLETS, WeaponMaterial.IRON)));
+		pause(5);
+		run("gauntlets tooltip", () -> check(tooltip().contains("Combo: each full-charge hit"), "gauntlets tooltip names Combo:\n" + tooltip()));
+		give(ItemStack.EMPTY);
+		pause(3);
+	}
+
+	/** The range's middle, fixed the first time: some versions centre the range on the player's position. */
+	private BlockPos home;
+
+	private void recenter() {
+		run("back to the middle of the range", () -> withServerPlayer(player -> {
+			if (home == null) {
+				home = rangeCenter(player);
+			}
+			BlockPos center = home;
+			player.connection.teleport(center.getX() + 0.5, center.getY(), center.getZ() + 0.5, 0, 0);
+		}));
+	}
+
+	private static double horizontal(Vec3 a, Vec3 b) {
+		return a.subtract(b).horizontalDistance();
 	}
 
 	private void rapidFiring() {

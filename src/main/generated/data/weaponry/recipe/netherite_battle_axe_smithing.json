@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#minecraft:netherite_tool_materials",
+  "base": "weaponry:diamond_battle_axe",
+  "result": {
+    "id": "weaponry:netherite_battle_axe"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

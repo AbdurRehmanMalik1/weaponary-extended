@@ -7,7 +7,9 @@
 	"entrypoints": {
 		"fabric-gametest": [
 			"net.firstwemine1.weaponry.test.CrossbowGameTest",
-			"net.firstwemine1.weaponry.test.TwoHandedGameTest"
+			"net.firstwemine1.weaponry.test.TwoHandedGameTest",
+			"net.firstwemine1.weaponry.test.LancePikeGauntletsGameTest",
+			"net.firstwemine1.weaponry.test.NewMaterialsGameTest"
 		],
 		"client": [
 			"net.firstwemine1.weaponry.test.CrossbowClientE2E"

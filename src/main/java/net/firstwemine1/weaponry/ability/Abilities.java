@@ -29,7 +29,11 @@ public final class Abilities {
 	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			Motion.tick(server);
-			server.getPlayerList().getPlayers().forEach(TwoHanded::tick);
+			server.getPlayerList().getPlayers().forEach(player -> {
+				TwoHanded.tick(player);
+				LanceAbility.tick(player);
+				PikeAbility.tick(player);
+			});
 			HookSwordAbility.tick(server);
 		});
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(SabreAbility::allowDamage);
