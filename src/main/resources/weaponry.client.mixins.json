@@ -6,6 +6,8 @@
 		"AbstractClientPlayerMixin",
 		"FirstPersonHandsAndItemsMixin",
 		"FirstPersonHandsAndItemsRendererMixin",
+		"HumanoidModelMixin",
+		"ItemInHandLayerMixin",
 		"MinecraftMixin",
 		"PlayerRendererMixin"
 	],
