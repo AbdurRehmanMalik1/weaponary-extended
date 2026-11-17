@@ -139,6 +139,7 @@ public class CrossbowClientE2E implements ClientModInitializer {
 		heavyFrames();
 		sounds();
 		meleeAbilities();
+		twoHandedPoses();
 		run("back to first person", () -> client.options.setCameraType(CameraType.FIRST_PERSON));
 	}
 
@@ -440,6 +441,21 @@ public class CrossbowClientE2E implements ClientModInitializer {
 	}
 
 	// ---- Steps ----
+
+	// ---- Two-handed holding poses: a third-person screenshot of one weapon from each group ----
+
+	private void twoHandedPoses() {
+		// Face away from the stone block in front, so the front camera has open air and isn't pushed against the player.
+		run("turn around for the two-handed poses", () -> withServerPlayer(player ->
+				player.connection.teleport(player.getX(), player.getY(), player.getZ(), 180, 0)));
+		run("third person for the two-handed poses", () -> client.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+		pause(10);
+		for (WeaponType type : new WeaponType[] {WeaponType.PIKE, WeaponType.HALBERD, WeaponType.GREATSWORD, WeaponType.WAR_HAMMER}) {
+			give(new ItemStack(ModItems.get(type, WeaponMaterial.IRON)));
+			pause(15);
+			run("two-handed pose " + type.id(), () -> screenshot("pose-" + type.id()));
+		}
+	}
 
 	private void step(String name, BooleanSupplier done) {
 		steps.add(new Step(name, done));
