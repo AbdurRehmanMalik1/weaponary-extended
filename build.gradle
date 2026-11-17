@@ -3,6 +3,7 @@ plugins {
     id 'idea'
     id 'maven-publish'
     id 'net.minecraftforge.gradle' version '6.0.16'
+    id 'org.spongepowered.mixin' version '0.7.+'
 }
 
 version = "${minecraft_version}-${mod_version}"
@@ -55,9 +56,17 @@ sourceSets.main.resources {
     srcDir 'src/generated/resources'
 }
 
+// Client mixins (the two-handed holding poses). The refmap maps their targets to the game's obfuscated
+// names outside the dev environment; MixinGradle also puts the config in the jar manifest and the runs.
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.mixins.json"
+}
+
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
 repositories {
