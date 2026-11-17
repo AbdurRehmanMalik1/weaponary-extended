@@ -12,7 +12,8 @@
 			"net.firstwemine1.weaponry.test.NewMaterialsGameTest"
 		],
 		"client": [
-			"net.firstwemine1.weaponry.test.CrossbowClientE2E"
+			"net.firstwemine1.weaponry.test.CrossbowClientE2E",
+			"net.firstwemine1.weaponry.test.PoseScreenshots"
 		]
 	},
 	"depends": {

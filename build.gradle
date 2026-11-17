@@ -45,6 +45,16 @@ loom {
 			programArgs "--username", "Player1"
 			vmArg "-Dweaponry.clientE2E=true"
 		}
+		// Screenshots of the player holding each two-handed weapon in its pose: ./gradlew runClientPoses.
+		// Source in src/gametest (PoseScreenshots); pictures land in build/run/clientPoses/screenshots.
+		clientPoses {
+			client()
+			source sourceSets.client
+			name "Client Poses"
+			runDir "build/run/clientPoses"
+			programArgs "--username", "Player1", "--width", "1600", "--height", "1000"
+			vmArg "-Dweaponry.poses=true"
+		}
 	}
 }
 
@@ -73,6 +83,14 @@ afterEvaluate {
 		def options = file("build/run/clientE2E/options.txt")
 		doFirst {
 			// Quiet, no first-launch screen, and a window in the background doesn't pause the game.
+			options.parentFile.mkdirs()
+			options.text = "onboardAccessibility:false\npauseOnLostFocus:false\nsoundCategory_master:0.0\ntutorialStep:none\n"
+		}
+	}
+	tasks.named("runClientPoses") {
+		classpath += sourceSets.gametest.runtimeClasspath
+		def options = file("build/run/clientPoses/options.txt")
+		doFirst {
 			options.parentFile.mkdirs()
 			options.text = "onboardAccessibility:false\npauseOnLostFocus:false\nsoundCategory_master:0.0\ntutorialStep:none\n"
 		}
