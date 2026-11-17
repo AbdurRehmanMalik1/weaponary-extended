@@ -18,6 +18,8 @@
 	"client": [
 		"client.AbstractClientPlayerMixin",
 		"client.DevMultiplayerMixin",
+		"client.HumanoidModelMixin",
+		"client.ItemInHandLayerMixin",
 		"client.ItemInHandRendererMixin",
 		"client.LocalPlayerMixin",
 		"client.MinecraftMixin",
