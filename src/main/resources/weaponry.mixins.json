@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "net.firstwemine1.weaponry.client.mixin",
+	"compatibilityLevel": "JAVA_8",
+	"refmap": "weaponry.refmap.json",
+	"client": [
+		"HumanoidModelMixin",
+		"ItemInHandLayerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

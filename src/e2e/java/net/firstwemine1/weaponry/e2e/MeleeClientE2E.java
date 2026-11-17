@@ -26,6 +26,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.block.Blocks;
 import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.client.settings.PointOfView;
+import net.minecraft.util.ScreenShotHelper;
 
 /**
  * Scripted check of the lance's Heavy Shaft, the pike's brace lock and the gauntlets' Combo in a real
@@ -126,6 +128,7 @@ public class MeleeClientE2E {
 		pike();
 		lance();
 		gauntlets();
+		twoHandedPoses();
 	}
 
 	// ---- Pike: brace lock ----
@@ -305,6 +308,20 @@ public class MeleeClientE2E {
 	}
 
 	// ---- Steps ----
+
+	// ---- Two-handed holding poses: a third-person screenshot of one weapon from each group ----
+
+	private void twoHandedPoses() {
+		run("third person for the two-handed poses", () -> client.options.setCameraType(PointOfView.THIRD_PERSON_FRONT));
+		for (WeaponType type : new WeaponType[] {WeaponType.PIKE, WeaponType.HALBERD, WeaponType.GREATSWORD, WeaponType.WAR_HAMMER}) {
+			give(() -> weapon(type, WeaponMaterial.IRON));
+			pause(15);
+			run("two-handed pose " + type.id(), () -> ScreenShotHelper.grab(client.gameDirectory, "pose-" + type.id() + ".png",
+					client.getWindow().getWidth(), client.getWindow().getHeight(), client.getMainRenderTarget(), message -> {
+					}));
+		}
+		run("back to first person", () -> client.options.setCameraType(PointOfView.FIRST_PERSON));
+	}
 
 	private void step(String name, BooleanSupplier done) {
 		steps.add(new Step(name, done));
