@@ -4,6 +4,9 @@
 	"compatibilityLevel": "JAVA_21",
 	"client": [
 		"AbstractClientPlayerMixin",
+		"ArmedEntityRenderStateMixin",
+		"HumanoidModelMixin",
+		"ItemInHandLayerMixin",
 		"ItemInHandRendererMixin",
 		"LocalPlayerMixin",
 		"MinecraftMixin",
