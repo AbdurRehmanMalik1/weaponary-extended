@@ -24,6 +24,12 @@ public class WeaponryConfig {
 	 */
 	public boolean testChest = FabricLoader.getInstance().isDevelopmentEnvironment();
 
+	/**
+	 * Client: opening the parasol's canopy in first person switches the camera to third person (behind), and
+	 * closing it switches back. Set to false to keep the camera where it is.
+	 */
+	public boolean parasolThirdPerson = true;
+
 	public static WeaponryConfig load() {
 		WeaponryConfig config = null;
 		if (Files.exists(PATH)) {

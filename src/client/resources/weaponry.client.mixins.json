@@ -7,8 +7,10 @@
 		"HumanoidModelMixin",
 		"ItemInHandLayerMixin",
 		"ItemInHandRendererMixin",
+		"LevelRendererMixin",
 		"LocalPlayerMixin",
 		"MinecraftMixin",
+		"MouseHandlerMixin",
 		"PlayerRendererMixin"
 	],
 	"injectors": {

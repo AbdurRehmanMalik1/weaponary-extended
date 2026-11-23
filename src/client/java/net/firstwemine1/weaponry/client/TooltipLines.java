@@ -32,7 +32,10 @@ public final class TooltipLines {
 
 	/** Splits every line of a weapon's or bow's tooltip that is too wide; lines after the first are indented. */
 	private static void wrap(ItemStack stack, List<Component> lines) {
-		if (!(stack.getItem() instanceof WeaponItem) && !(stack.getItem() instanceof WeaponBowItem)) {
+		if (!(stack.getItem() instanceof WeaponItem) && !(stack.getItem() instanceof WeaponBowItem)
+				&& !(stack.getItem() instanceof net.firstwemine1.weaponry.parasol.ParasolItem)
+				&& !(stack.getItem() instanceof net.firstwemine1.weaponry.caltrops.CaltropsItem)
+				&& !(stack.getItem() instanceof net.firstwemine1.weaponry.blowgun.BlowgunItem) && !(stack.getItem() instanceof net.firstwemine1.weaponry.blowgun.DartItem)) {
 			return;
 		}
 		// Creative and recipe book search build their index from tooltips on worker threads, and Font may

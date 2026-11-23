@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.firstwemine1.weaponry.Weaponry;
+import net.firstwemine1.weaponry.ability.StilettoAbility;
 import net.firstwemine1.weaponry.combat.AttackContext;
 import net.firstwemine1.weaponry.item.WeaponItem;
 import net.minecraft.resources.ResourceLocation;
@@ -68,6 +69,10 @@ abstract class PlayerMixin implements AttackContext {
 		AttributeInstance armor = target instanceof LivingEntity living && !self.level().isClientSide()
 				? living.getAttribute(Attributes.ARMOR)
 				: null;
+		// Stiletto: the hit after a Catch Blade ignores all armor, whatever lands it.
+		if (armor != null && StilettoAbility.consumeOpening(self)) {
+			pierce = 1;
+		}
 		if (pierce <= 0 || armor == null) {
 			return original.call(target, source, amount);
 		}

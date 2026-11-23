@@ -50,6 +50,12 @@ public final class TestChest {
 		ModItems.all().forEach(item -> weapons.add(new ItemStack(item)));
 		ModBows.all().forEach(bow -> weapons.add(new ItemStack(bow)));
 		ModCrossbows.all().forEach(crossbow -> weapons.add(new ItemStack(crossbow)));
+		weapons.add(new ItemStack(net.firstwemine1.weaponry.parasol.Parasol.ITEM));
+		weapons.add(new ItemStack(net.firstwemine1.weaponry.caltrops.Caltrops.ITEM, 16));
+		weapons.add(new ItemStack(net.firstwemine1.weaponry.blowgun.Blowgun.ITEM));
+		for (net.firstwemine1.weaponry.blowgun.DartType type : net.firstwemine1.weaponry.blowgun.DartType.values()) {
+			weapons.add(new ItemStack(net.firstwemine1.weaponry.blowgun.Blowgun.dart(type), 16));
+		}
 		int next = 0;
 		int index = 0;
 		for (; next < weapons.size(); index++) {

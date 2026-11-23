@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:bamboo"
+    },
+    "X": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "B",
+    "X"
+  ],
+  "result": {
+    "count": 4,
+    "id": "weaponry:bamboo_dart"
+  }
+}

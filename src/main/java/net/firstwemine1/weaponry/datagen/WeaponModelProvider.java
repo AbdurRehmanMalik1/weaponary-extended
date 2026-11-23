@@ -74,6 +74,37 @@ public class WeaponModelProvider extends FabricModelProvider {
 		crossbow(generator, ModCrossbows.HEAVY, true);
 		// The rapid crossbow doesn't take rockets, so it has no firework frame.
 		crossbow(generator, ModCrossbows.RAPID, false);
+		parasol(generator);
+		// Caltrops: a flat item. The placed patch has its own hand-made block model (assets/.../block/caltrops.json).
+		generator.generateFlatItem(net.firstwemine1.weaponry.caltrops.Caltrops.ITEM, ModelTemplates.FLAT_ITEM);
+		// Blowgun held like a tool; the darts are flat items (also drawn in flight by DartRenderer).
+		generator.generateFlatItem(net.firstwemine1.weaponry.blowgun.Blowgun.ITEM, ModelTemplates.FLAT_HANDHELD_ITEM);
+		for (net.firstwemine1.weaponry.blowgun.DartType type : net.firstwemine1.weaponry.blowgun.DartType.values()) {
+			generator.generateFlatItem(net.firstwemine1.weaponry.blowgun.Blowgun.dart(type), ModelTemplates.FLAT_ITEM);
+		}
+	}
+
+	/**
+	 * The parasol, held like a tool, and its open sprite ({@code parasol_open}), switched by the {@code weaponry:open}
+	 * item property while it's open. The client registers that property.
+	 */
+	private static void parasol(ItemModelGenerators generator) {
+		Item item = net.firstwemine1.weaponry.parasol.Parasol.ITEM;
+		ResourceLocation open = ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(item, "_open"),
+				TextureMapping.layer0(TextureMapping.getItemTexture(item, "_open")), generator.output);
+		JsonObject predicate = new JsonObject();
+		predicate.addProperty(net.firstwemine1.weaponry.parasol.ParasolItem.OPEN_ID.toString(), 1);
+		JsonObject override = new JsonObject();
+		override.add("predicate", predicate);
+		override.addProperty("model", open.toString());
+		JsonArray overrides = new JsonArray();
+		overrides.add(override);
+		ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(item), TextureMapping.layer0(item),
+				generator.output, (id, textures) -> {
+					JsonObject json = ModelTemplates.FLAT_HANDHELD_ITEM.createBaseTemplate(id, textures);
+					json.add("overrides", overrides);
+					return json;
+				});
 	}
 
 	/**

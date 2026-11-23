@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "weaponry:bamboo_dart"
+    },
+    {
+      "item": "weaponry:bamboo_dart"
+    },
+    {
+      "item": "weaponry:bamboo_dart"
+    },
+    {
+      "item": "weaponry:bamboo_dart"
+    },
+    {
+      "item": "minecraft:flint"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "weaponry:barbed_dart"
+  }
+}
