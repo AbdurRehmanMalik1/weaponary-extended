@@ -51,6 +51,19 @@ public class WeaponModelProvider extends FabricModelProvider {
 
 	@Override
 	public void generateBlockStateModels(BlockModelGenerators generator) {
+		// The caltrops patch: one model per caltrops left (models are hand-made, assets/.../block/caltrops*.json).
+		generator.blockStateOutput.accept(net.minecraft.client.data.models.blockstates.MultiVariantGenerator
+				.multiVariant(net.firstwemine1.weaponry.caltrops.Caltrops.BLOCK)
+				.with(net.minecraft.client.data.models.blockstates.PropertyDispatch.property(net.firstwemine1.weaponry.caltrops.CaltropsBlock.CHARGES)
+						.select(4, caltrops("block/caltrops"))
+						.select(3, caltrops("block/caltrops_3"))
+						.select(2, caltrops("block/caltrops_2"))
+						.select(1, caltrops("block/caltrops_1"))));
+	}
+
+	private static net.minecraft.client.data.models.blockstates.Variant caltrops(String model) {
+		return net.minecraft.client.data.models.blockstates.Variant.variant()
+				.with(net.minecraft.client.data.models.blockstates.VariantProperties.MODEL, Weaponry.id(model));
 	}
 
 	@Override
@@ -70,6 +83,16 @@ public class WeaponModelProvider extends FabricModelProvider {
 		ModBows.all().forEach(bow -> bow(generator, bow));
 		heavyCrossbow(generator);
 		rapidCrossbow(generator);
+		// Parasol: the open sprite while it's held open (weaponry:open, see ParasolOpen).
+		Item parasol = net.firstwemine1.weaponry.parasol.Parasol.ITEM;
+		generator.itemModelOutput.accept(parasol, ItemModelUtils.conditional(new net.firstwemine1.weaponry.client.parasol.ParasolOpen(),
+				ItemModelUtils.plainModel(generator.createFlatItemModel(parasol, "_open", ModelTemplates.FLAT_HANDHELD_ITEM)),
+				ItemModelUtils.plainModel(generator.createFlatItemModel(parasol, ModelTemplates.FLAT_HANDHELD_ITEM))));
+		generator.generateFlatItem(net.firstwemine1.weaponry.caltrops.Caltrops.ITEM, ModelTemplates.FLAT_ITEM);
+		generator.generateFlatItem(net.firstwemine1.weaponry.blowgun.Blowgun.ITEM, ModelTemplates.FLAT_HANDHELD_ITEM);
+		for (net.firstwemine1.weaponry.blowgun.DartType type : net.firstwemine1.weaponry.blowgun.DartType.values()) {
+			generator.generateFlatItem(net.firstwemine1.weaponry.blowgun.Blowgun.dart(type), ModelTemplates.FLAT_ITEM);
+		}
 	}
 
 	private static ItemModel.Unbaked crossbowFrame(ItemModelGenerators generator, Item item, String suffix) {

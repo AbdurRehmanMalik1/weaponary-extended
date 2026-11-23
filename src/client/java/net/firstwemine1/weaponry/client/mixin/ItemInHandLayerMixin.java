@@ -27,6 +27,25 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(ItemInHandLayer.class)
 abstract class ItemInHandLayerMixin {
+	/**
+	 * The open parasol (ParasolLayer) and the raised blowgun (BlowgunLayer) are drawn as 3D models, so the flat item
+	 * isn't drawn in the hand that holds them.
+	 */
+	@Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true)
+	private void weaponry$hideOpenParasolAndBlowgun(ArmedEntityRenderState state, ItemStackRenderState item, HumanoidArm arm,
+			PoseStack poseStack, MultiBufferSource buffers, int light, CallbackInfo ci) {
+		net.minecraft.client.player.AbstractClientPlayer player = net.firstwemine1.weaponry.client.RenderedPlayer.of(state);
+		if (player == null || !player.isUsingItem()) {
+			return;
+		}
+		HumanoidArm usedArm = player.getUsedItemHand() == net.minecraft.world.InteractionHand.MAIN_HAND ? player.getMainArm()
+				: player.getMainArm().getOpposite();
+		if (arm == usedArm && (net.firstwemine1.weaponry.parasol.Parasol.open(player)
+				|| net.firstwemine1.weaponry.client.blowgun.BlowgunClient.raised(player))) {
+			ci.cancel();
+		}
+	}
+
 	@Unique
 	private TwoHandedPoseData.Hold weaponry$hold;
 	/** The weapon resolved with no display transform, so the pose alone places it. */

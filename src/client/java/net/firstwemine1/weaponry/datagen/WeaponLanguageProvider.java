@@ -46,6 +46,36 @@ public class WeaponLanguageProvider extends FabricLanguageProvider {
 			}
 		}
 		builder.add(RapidCrossbowItem.ARROWS_TOOLTIP_KEY, "Arrows: %s / %s");
+		builder.add(net.firstwemine1.weaponry.parasol.Parasol.ITEM, "Parasol");
+		for (int i = 0; i < net.firstwemine1.weaponry.parasol.ParasolItem.DESCRIPTION.size(); i++) {
+			builder.add(net.firstwemine1.weaponry.parasol.ParasolItem.tooltipKey(i), net.firstwemine1.weaponry.parasol.ParasolItem.DESCRIPTION.get(i));
+		}
+		builder.add("subtitles.weaponry.parasol.open", "Parasol opens");
+		builder.add("subtitles.weaponry.parasol.rain", "Rain patters on a parasol");
+		builder.add(net.firstwemine1.weaponry.caltrops.Caltrops.ITEM, "Caltrops");
+		builder.add(net.firstwemine1.weaponry.caltrops.Caltrops.BLOCK, "Caltrops");
+		builder.add(net.firstwemine1.weaponry.caltrops.Caltrops.THROWN, "Thrown Caltrops");
+		for (int i = 0; i < net.firstwemine1.weaponry.caltrops.CaltropsItem.DESCRIPTION.size(); i++) {
+			builder.add(net.firstwemine1.weaponry.caltrops.CaltropsItem.tooltipKey(i), net.firstwemine1.weaponry.caltrops.CaltropsItem.DESCRIPTION.get(i));
+		}
+		// "message_id" of data/weaponry/damage_type/caltrops.json
+		builder.add("death.attack.weaponry.caltrops", "%1$s stepped on caltrops");
+		builder.add("death.attack.weaponry.caltrops.player", "%1$s stepped on caltrops while fighting %2$s");
+		builder.add(net.firstwemine1.weaponry.blowgun.Blowgun.ITEM, "Blowgun");
+		for (int i = 0; i < net.firstwemine1.weaponry.blowgun.BlowgunItem.DESCRIPTION.size(); i++) {
+			builder.add(net.firstwemine1.weaponry.blowgun.BlowgunItem.tooltipKey(i), net.firstwemine1.weaponry.blowgun.BlowgunItem.DESCRIPTION.get(i));
+		}
+		for (net.firstwemine1.weaponry.blowgun.DartType type : net.firstwemine1.weaponry.blowgun.DartType.values()) {
+			builder.add(net.firstwemine1.weaponry.blowgun.Blowgun.dart(type), type.displayName());
+			builder.add(net.firstwemine1.weaponry.blowgun.DartItem.tooltipKey(type), "On hit: " + type.effect());
+		}
+		builder.add(net.firstwemine1.weaponry.blowgun.Blowgun.DART, "Dart");
+		builder.add(net.firstwemine1.weaponry.blowgun.BlowgunItem.LOADED_TOOLTIP_KEY, "Loaded: %s");
+		builder.add(net.firstwemine1.weaponry.blowgun.BlowgunItem.LOADED_MESSAGE_KEY, "Loaded: %s (%s)");
+		builder.add(net.firstwemine1.weaponry.blowgun.BlowgunItem.NO_DARTS_MESSAGE_KEY, "No darts to load");
+		builder.add("key.weaponry.next_dart", "Next Blowgun Dart");
+		builder.add("key.categories.weaponry", "Weaponry");
+		builder.add("subtitles.weaponry.blowgun.shoot", "Blowgun puffs");
 		builder.add(ModEntities.THROWN_WEAPON, "Thrown Weapon");
 		builder.add(ModEntities.ROPE_DART, "Rope Dart");
 

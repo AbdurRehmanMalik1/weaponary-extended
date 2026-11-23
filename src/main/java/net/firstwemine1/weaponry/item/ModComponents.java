@@ -5,7 +5,9 @@ import net.firstwemine1.weaponry.crossbow.Magazine;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Unit;
 
@@ -24,11 +26,27 @@ public final class ModComponents {
 			.networkSynchronized(Magazine.STREAM_CODEC)
 			.build();
 
+	/**
+	 * How far an open parasol is tipped, in degrees up from the forward horizontal (see ParasolPoseData). Set to the
+	 * default each time it opens, changed by scrolling, and synced so other players see the tilt.
+	 */
+	public static final DataComponentType<Integer> PARASOL_TILT = DataComponentType.<Integer>builder()
+			.persistent(ExtraCodecs.intRange(0, 180))
+			.networkSynchronized(ByteBufCodecs.VAR_INT)
+			.build();
+	/** Which dart type a blowgun is loaded with (the DartType's ordinal). Set by scrolling while raised, or the key. */
+	public static final DataComponentType<Integer> SELECTED_DART = DataComponentType.<Integer>builder()
+			.persistent(ExtraCodecs.intRange(0, 63))
+			.networkSynchronized(ByteBufCodecs.VAR_INT)
+			.build();
+
 	private ModComponents() {
 	}
 
 	public static void register() {
 		Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, FLIPPED_ID, FLIPPED);
 		Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Weaponry.id("magazine"), MAGAZINE);
+		Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Weaponry.id("parasol_tilt"), PARASOL_TILT);
+		Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Weaponry.id("selected_dart"), SELECTED_DART);
 	}
 }

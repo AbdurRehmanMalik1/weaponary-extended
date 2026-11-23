@@ -49,6 +49,12 @@ public final class ModItems {
 					ALL.forEach(output::accept);
 					ModBows.all().forEach(output::accept);
 					ModCrossbows.all().forEach(output::accept);
+					output.accept(net.firstwemine1.weaponry.parasol.Parasol.ITEM);
+					output.accept(net.firstwemine1.weaponry.caltrops.Caltrops.ITEM);
+					output.accept(net.firstwemine1.weaponry.blowgun.Blowgun.ITEM);
+					for (net.firstwemine1.weaponry.blowgun.DartType type : net.firstwemine1.weaponry.blowgun.DartType.values()) {
+						output.accept(net.firstwemine1.weaponry.blowgun.Blowgun.dart(type));
+					}
 				})
 				.build();
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Weaponry.id("weapons"), tab);
