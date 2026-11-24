@@ -48,6 +48,13 @@ public final class Abilities {
 				event.setCanceled(true);
 			}
 		});
+		// The stiletto catch: a player catching with the stiletto turns aside a frontal melee hit.
+		MinecraftForge.EVENT_BUS.addListener((LivingAttackEvent event) -> {
+			if (!event.getEntity().level.isClientSide() && !event.isCanceled()
+					&& !StilettoAbility.allowDamage(event.getEntity(), event.getSource(), event.getAmount())) {
+				event.setCanceled(true);
+			}
+		});
 		// The rope dart's PvP way out. Not called for a hit the parry already cancelled.
 		MinecraftForge.EVENT_BUS.addListener((LivingAttackEvent event) -> {
 			if (!event.getEntity().level.isClientSide()) {

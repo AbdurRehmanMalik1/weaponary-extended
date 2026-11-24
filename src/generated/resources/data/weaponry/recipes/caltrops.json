@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    "N N",
+    " N ",
+    "N N"
+  ],
+  "result": {
+    "count": 4,
+    "item": "weaponry:caltrops"
+  }
+}

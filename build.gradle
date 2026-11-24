@@ -173,11 +173,37 @@ minecraft {
                 }
             }
         }
+        // ./gradlew runClientParasol: the parasol client check (src/e2e).
+        clientParasol {
+            parent runs.client
+            workingDirectory project.file('build/run/clientParasol')
+            args '--username', 'Player1'
+            property 'weaponry.parasolE2E', 'true'
+            mods {
+                weaponry {
+                    source sourceSets.main
+                    source sourceSets.e2e
+                }
+            }
+        }
+        // ./gradlew runClientBlowgun: the blowgun client check (src/e2e).
+        clientBlowgun {
+            parent runs.client
+            workingDirectory project.file('build/run/clientBlowgun')
+            args '--username', 'Player1'
+            property 'weaponry.blowgunE2E', 'true'
+            mods {
+                weaponry {
+                    source sourceSets.main
+                    source sourceSets.e2e
+                }
+            }
+        }
     }
 }
 
-tasks.matching { it.name == 'runClientE2E' }.configureEach {
-    def options = file('build/run/clientE2E/options.txt')
+tasks.matching { it.name in ['runClientE2E', 'runClientParasol', 'runClientBlowgun'] }.configureEach { task ->
+    def options = file("build/run/${task.name.substring(3, 4).toLowerCase()}${task.name.substring(4)}/options.txt")
     doFirst {
         // Quiet, no first-launch screens, and a window in the background doesn't pause the game.
         options.parentFile.mkdirs()
