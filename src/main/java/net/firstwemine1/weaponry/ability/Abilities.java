@@ -46,6 +46,13 @@ public final class Abilities {
 				event.setCanceled(true);
 			}
 		});
+		// The stiletto catch: a player catching with the stiletto turns aside a frontal melee hit (unless already parried).
+		NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent event) -> {
+			if (!event.getEntity().level().isClientSide() && !event.isCanceled()
+					&& !StilettoAbility.allowDamage(event.getEntity(), event.getSource(), event.getAmount())) {
+				event.setCanceled(true);
+			}
+		});
 		// The rope dart's PvP way out. A parried hit doesn't count, as on Fabric (where the parry stops the event).
 		NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent event) -> {
 			if (!event.getEntity().level().isClientSide() && !event.isCanceled()) {
