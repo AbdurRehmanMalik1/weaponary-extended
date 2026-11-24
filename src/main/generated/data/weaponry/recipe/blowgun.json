@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "minecraft:bamboo",
+    "X": "minecraft:string"
+  },
+  "pattern": [
+    "  B",
+    " B ",
+    "X  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "weaponry:blowgun"
+  }
+}

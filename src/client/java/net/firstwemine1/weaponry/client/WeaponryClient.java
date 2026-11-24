@@ -1,6 +1,8 @@
 package net.firstwemine1.weaponry.client;
 
 import net.firstwemine1.weaponry.client.crossbow.RapidCrossbowClient;
+import net.firstwemine1.weaponry.client.blowgun.BlowgunClient;
+import net.firstwemine1.weaponry.client.parasol.ParasolClient;
 import net.firstwemine1.weaponry.client.crossbow.RapidFill;
 import net.firstwemine1.weaponry.client.crossbow.RapidLoaded;
 import net.firstwemine1.weaponry.client.render.RopeDartRenderer;
@@ -35,6 +37,8 @@ public class WeaponryClient implements ClientModInitializer {
 		RapidFill.register();
 		RapidLoaded.register();
 		TooltipLines.register();
+		ParasolClient.register();
+		BlowgunClient.register();
 		ClientTickEvents.END_CLIENT_TICK.register(client -> wobble(client.player));
 		ClientTickEvents.END_CLIENT_TICK.register(RapidCrossbowClient::tick);
 	}

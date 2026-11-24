@@ -642,7 +642,8 @@ public class CrossbowGameTest {
 		checkEquals("Arrows: %s / %s", lang.get(RapidCrossbowItem.ARROWS_TOOLTIP_KEY).getAsString(), "magazine line");
 		check(exists("assets/weaponry/models/item/heavy_crossbow_firework.json"), "the heavy crossbow has a firework frame");
 		check(!exists("assets/weaponry/models/item/rapid_crossbow_firework.json"), "the rapid crossbow doesn't");
-		checkEquals(3, json("assets/weaponry/sounds.json").size(), "three heavy load sounds");
+		checkEquals(3, (int) json("assets/weaponry/sounds.json").keySet().stream().filter(key -> key.startsWith("item.heavy_crossbow.")).count(),
+				"three heavy load sounds");
 		helper.succeed();
 	}
 
