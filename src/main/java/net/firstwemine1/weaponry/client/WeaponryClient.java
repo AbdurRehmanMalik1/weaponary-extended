@@ -15,6 +15,8 @@ import net.firstwemine1.weaponry.bow.BowAbility;
 import net.firstwemine1.weaponry.bow.BowState;
 import net.firstwemine1.weaponry.bow.ModBows;
 import net.firstwemine1.weaponry.bow.WeaponBowItem;
+import net.firstwemine1.weaponry.client.blowgun.BlowgunClient;
+import net.firstwemine1.weaponry.client.parasol.ParasolClient;
 import net.firstwemine1.weaponry.client.render.RopeDartRenderer;
 import net.firstwemine1.weaponry.client.render.ThrownWeaponRenderer;
 import net.firstwemine1.weaponry.effect.ModEffects;
@@ -30,6 +32,10 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.ItemModelsProperties;
 import net.minecraftforge.client.event.FOVUpdateEvent;
 import net.minecraftforge.client.event.InputUpdateEvent;
+import net.firstwemine1.weaponry.caltrops.Caltrops;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.RenderTypeLookup;
+import net.minecraft.client.renderer.entity.SpriteRenderer;
 import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.common.MinecraftForge;
@@ -71,10 +77,14 @@ public final class WeaponryClient {
 		modBus.addListener((FMLClientSetupEvent event) -> {
 			RenderingRegistry.registerEntityRenderingHandler(ModEntities.THROWN_WEAPON.get(), ThrownWeaponRenderer::new);
 			RenderingRegistry.registerEntityRenderingHandler(ModEntities.ROPE_DART.get(), RopeDartRenderer::new);
+			RenderingRegistry.registerEntityRenderingHandler(Caltrops.THROWN, manager -> new SpriteRenderer<>(manager, Minecraft.getInstance().getItemRenderer()));
+			event.enqueueWork(() -> RenderTypeLookup.setRenderLayer(Caltrops.BLOCK, RenderType.cutout()));
 			// The property registry is a plain map, so it is filled on the main thread.
 			event.enqueueWork(WeaponryClient::registerItemProperties);
 		});
 		modBus.addListener((ModelRegistryEvent event) -> ModelLoader.addSpecialModel(RopeDartRenderer.HEAD_MODEL));
+		ParasolClient.register(modBus);
+		BlowgunClient.register(modBus);
 		MinecraftForge.EVENT_BUS.addListener((ItemTooltipEvent event) -> TooltipLines.wrap(event.getItemStack(), event.getToolTip()));
 		MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
 			if (event.phase == TickEvent.Phase.END) {

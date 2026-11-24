@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.model.ItemCameraTransforms;
 import net.minecraft.util.HandSide;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
+import net.firstwemine1.weaponry.parasol.Parasol;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -30,6 +31,18 @@ abstract class ItemInHandLayerMixin {
 	/** The pose for the arm being drawn, or null to draw it the vanilla way. */
 	@Unique
 	private TwoHandedPoseData.Hold weaponry$hold;
+
+	/**
+	 * The open parasol (ParasolLayer) and the raised blowgun (BlowgunLayer) are drawn as 3D models, so the flat item
+	 * isn't drawn in the hand.
+	 */
+	@Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true)
+	private void weaponry$hideOpenParasol(LivingEntity entity, ItemStack stack, ItemCameraTransforms.TransformType context, HandSide arm,
+			com.mojang.blaze3d.matrix.MatrixStack poseStack, IRenderTypeBuffer buffers, int light, CallbackInfo ci) {
+		if (Parasol.openIn(entity, stack) || net.firstwemine1.weaponry.client.blowgun.BlowgunClient.raisedStack(entity, stack)) {
+			ci.cancel();
+		}
+	}
 
 	@Inject(method = "renderArmWithItem", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/entity/model/IHasArm;translateToHand(Lnet/minecraft/util/HandSide;Lcom/mojang/blaze3d/matrix/MatrixStack;)V",
