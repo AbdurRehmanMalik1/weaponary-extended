@@ -37,6 +37,22 @@ loom {
 		}
 		// Scripted client check of the keys, frames and tooltips: ./gradlew runClientE2E. Opens a game window,
 		// so it isn't part of ./gradlew build. Source in src/gametest (CrossbowClientE2E).
+		clientParasol {
+			client()
+			source sourceSets.client
+			name "Client Parasol"
+			runDir "build/run/clientParasol"
+			programArgs "--username", "Player1"
+			vmArg "-Dweaponry.parasolE2E=true"
+		}
+		clientBlowgun {
+			client()
+			source sourceSets.client
+			name "Client Blowgun"
+			runDir "build/run/clientBlowgun"
+			programArgs "--username", "Player1"
+			vmArg "-Dweaponry.blowgunE2E=true"
+		}
 		clientE2E {
 			client()
 			source sourceSets.client
@@ -78,6 +94,22 @@ fabricApi {
 // The client check needs the client classes, and to be on that run's classpath along with them.
 afterEvaluate {
 	sourceSets.gametest.compileClasspath += sourceSets.client.compileClasspath + sourceSets.client.output
+	tasks.named("runClientParasol") {
+		classpath += sourceSets.gametest.runtimeClasspath
+		def options = file("build/run/clientParasol/options.txt")
+		doFirst {
+			options.parentFile.mkdirs()
+			options.text = "onboardAccessibility:false\npauseOnLostFocus:false\nsoundCategory_master:0.0\ntutorialStep:none\n"
+		}
+	}
+	tasks.named("runClientBlowgun") {
+		classpath += sourceSets.gametest.runtimeClasspath
+		def options = file("build/run/clientBlowgun/options.txt")
+		doFirst {
+			options.parentFile.mkdirs()
+			options.text = "onboardAccessibility:false\npauseOnLostFocus:false\nsoundCategory_master:0.0\ntutorialStep:none\n"
+		}
+	}
 	tasks.named("runClientE2E") {
 		classpath += sourceSets.gametest.runtimeClasspath
 		def options = file("build/run/clientE2E/options.txt")
