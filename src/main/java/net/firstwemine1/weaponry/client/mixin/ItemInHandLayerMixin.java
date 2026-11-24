@@ -25,6 +25,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(ItemInHandLayer.class)
 abstract class ItemInHandLayerMixin {
+	/**
+	 * The open parasol (ParasolLayer) and the raised blowgun (BlowgunLayer) are drawn as 3D models, so the flat item
+	 * isn't drawn in the hand that holds them.
+	 */
+	@Inject(method = "submitArmWithItem", at = @At("HEAD"), cancellable = true)
+	private void weaponry$hideOpenParasolAndBlowgun(net.minecraft.client.renderer.entity.state.ArmedEntityRenderState state,
+			net.minecraft.client.renderer.item.ItemStackRenderState item, net.minecraft.world.item.ItemStack stack,
+			net.minecraft.world.entity.HumanoidArm arm, com.mojang.blaze3d.vertex.PoseStack poseStack,
+			net.minecraft.client.renderer.SubmitNodeCollector collector, int light, CallbackInfo ci) {
+		net.minecraft.client.player.AbstractClientPlayer player = net.firstwemine1.weaponry.client.RenderedPlayer.of(state);
+		if (player != null && (net.firstwemine1.weaponry.parasol.Parasol.openIn(player, stack)
+				|| net.firstwemine1.weaponry.client.blowgun.BlowgunClient.raisedStack(player, stack))) {
+			ci.cancel();
+		}
+	}
+
 	/** The hand's pose, saved right after translateToHand, before vanilla's own item offsets. */
 	@Unique
 	private PoseStack.Pose weaponry$hand;

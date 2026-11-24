@@ -5,6 +5,7 @@ import java.util.List;
 import net.firstwemine1.weaponry.ability.BattleAxeAbility;
 import net.firstwemine1.weaponry.ability.ClubAbility;
 import net.firstwemine1.weaponry.ability.DaggerAbility;
+import net.firstwemine1.weaponry.ability.StilettoAbility;
 import net.firstwemine1.weaponry.ability.FlailAbility;
 import net.firstwemine1.weaponry.ability.GauntletsAbility;
 import net.firstwemine1.weaponry.ability.GlaiveAbility;
@@ -62,7 +63,9 @@ public enum WeaponType {
 	MORNING_STAR("morning_star", "Morning Star", 2, 1.0f, 3.0, 1.25f, false, new MorningStarAbility()),
 	FLAIL("flail", "Flail", 3, 0.8f, 3.0, 1.0f, false, new FlailAbility()),
 	GAUNTLETS("gauntlets", "Gauntlets", -3, 3.0f, 2.5, 1.0f, false, new GauntletsAbility()),
-	ROPE_DART("rope_dart", "Rope Dart", -2, 1.6f, 4.5, 0.75f, false, new RopeDartAbility());
+	ROPE_DART("rope_dart", "Rope Dart", -2, 1.6f, 4.5, 0.75f, false, new RopeDartAbility()),
+	// A parrying tool, weaker than the dagger (pixel-art/weaponry/docs/utility-weapons.md §4).
+	STILETTO("stiletto", "Stiletto", -4, 2.0f, 2.5, 1.0f, false, new StilettoAbility());
 
 	private static final List<WeaponMaterial> EVERY_TIER = List.of(WeaponMaterial.values());
 	/** The rope dart is a utility weapon, so there's only an iron one. */
