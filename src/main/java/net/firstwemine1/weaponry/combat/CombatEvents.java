@@ -192,6 +192,11 @@ public final class CombatEvents {
 		DamageSource source = event.getSource();
 		LivingEntity target = event.getEntityLiving();
 		Float pass = THROUGH_SHIELD.remove(target);
+		// Stiletto: the hit after a Catch Blade ignores all armor, whatever lands it.
+		if (source.getEntity() instanceof Player opener && source.getDirectEntity() == opener && !opener.level.isClientSide()
+				&& net.firstwemine1.weaponry.ability.StilettoAbility.consumeOpening(opener)) {
+			crushArmor(target, 1.0f);
+		}
 		if (!(source.getEntity() instanceof Player player) || source.getDirectEntity() != player
 				|| !"player".equals(source.getMsgId()) || player.level.isClientSide()
 				|| !(player.getMainHandItem().getItem() instanceof WeaponItem weapon)
@@ -210,7 +215,11 @@ public final class CombatEvents {
 			event.setAmount(event.getAmount() * pass);
 		}
 
-		float pierce = ability.armorPierce(weapon.material());
+		crushArmor(target, ability.armorPierce(weapon.material()));
+	}
+
+	/** Takes {@code pierce} (0 to 1) of the target's armor away for this hit; undone after it. */
+	private static void crushArmor(LivingEntity target, float pierce) {
 		AttributeInstance armor = target.getAttribute(Attributes.ARMOR);
 		if (pierce > 0 && armor != null && armor.getModifier(ARMOR_CRUSH_UUID) == null) {
 			armor.addTransientModifier(new AttributeModifier(ARMOR_CRUSH_UUID, "Armor crush", -pierce,

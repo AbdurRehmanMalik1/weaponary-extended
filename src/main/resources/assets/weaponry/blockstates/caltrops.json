@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "charges=4": {
+      "model": "weaponry:block/caltrops"
+    },
+    "charges=3": {
+      "model": "weaponry:block/caltrops_3"
+    },
+    "charges=2": {
+      "model": "weaponry:block/caltrops_2"
+    },
+    "charges=1": {
+      "model": "weaponry:block/caltrops_1"
+    }
+  }
+}

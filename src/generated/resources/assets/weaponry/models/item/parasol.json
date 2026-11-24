@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "weaponry:item/parasol"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "weaponry:open": 1
+      },
+      "model": "weaponry:item/parasol_open"
+    }
+  ]
+}
