@@ -1,20 +1,69 @@
 {
 	"item.heavy_crossbow.loading_start": {
 		"sounds": [
-			{ "name": "minecraft:item/crossbow/loading_start", "pitch": 0.8 }
+			{
+				"name": "minecraft:item/crossbow/loading_start",
+				"pitch": 0.8
+			}
 		]
 	},
 	"item.heavy_crossbow.loading_middle": {
 		"sounds": [
-			{ "name": "minecraft:item/crossbow/loading_middle1", "pitch": 0.8 },
-			{ "name": "minecraft:item/crossbow/loading_middle2", "pitch": 0.8 },
-			{ "name": "minecraft:item/crossbow/loading_middle3", "pitch": 0.8 },
-			{ "name": "minecraft:item/crossbow/loading_middle4", "pitch": 0.8 }
+			{
+				"name": "minecraft:item/crossbow/loading_middle1",
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:item/crossbow/loading_middle2",
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:item/crossbow/loading_middle3",
+				"pitch": 0.8
+			},
+			{
+				"name": "minecraft:item/crossbow/loading_middle4",
+				"pitch": 0.8
+			}
 		]
 	},
 	"item.heavy_crossbow.loading_end": {
 		"sounds": [
-			{ "name": "minecraft:item/crossbow/loading_end", "pitch": 0.8 }
+			{
+				"name": "minecraft:item/crossbow/loading_end",
+				"pitch": 0.8
+			}
+		]
+	},
+	"item.parasol.open": {
+		"subtitle": "subtitles.weaponry.parasol.open",
+		"sounds": [
+			"weaponry:item/parasol/open"
+		]
+	},
+	"item.parasol.rain": {
+		"subtitle": "subtitles.weaponry.parasol.rain",
+		"sounds": [
+			{
+				"name": "weaponry:item/parasol/rain",
+				"stream": true
+			}
+		]
+	},
+	"item.blowgun.shoot": {
+		"subtitle": "subtitles.weaponry.blowgun.shoot",
+		"sounds": [
+			"weaponry:item/blowgun/shoot1",
+			"weaponry:item/blowgun/shoot2",
+			"weaponry:item/blowgun/shoot3",
+			"weaponry:item/blowgun/shoot4",
+			"weaponry:item/blowgun/shoot5",
+			"weaponry:item/blowgun/shoot6",
+			"weaponry:item/blowgun/shoot7",
+			"weaponry:item/blowgun/shoot8",
+			"weaponry:item/blowgun/shoot9",
+			"weaponry:item/blowgun/shoot10",
+			"weaponry:item/blowgun/shoot11"
 		]
 	}
 }

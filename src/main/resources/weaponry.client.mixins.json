@@ -9,7 +9,10 @@
 		"ItemInHandLayerMixin",
 		"ItemInHandRendererMixin",
 		"LocalPlayerMixin",
+		"PlayerRenderStateMixin",
+		"WeatherEffectRendererMixin",
 		"MinecraftMixin",
+		"MouseHandlerMixin",
 		"PlayerRendererMixin"
 	],
 	"injectors": {
