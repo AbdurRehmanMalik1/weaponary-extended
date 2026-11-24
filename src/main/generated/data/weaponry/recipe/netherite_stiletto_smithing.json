@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#minecraft:netherite_tool_materials",
+  "base": "weaponry:diamond_stiletto",
+  "result": {
+    "id": "weaponry:netherite_stiletto"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

@@ -39,6 +39,9 @@ public class WeaponItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		addCrossbows(ItemTags.CROSSBOW_ENCHANTABLE);
 		addCrossbows(ItemTags.DURABILITY_ENCHANTABLE);
 		addCrossbows(ItemTags.VANISHING_ENCHANTABLE);
+		// The parasol and blowgun take Unbreaking, Mending and Curse of Vanishing.
+		valueLookupBuilder(ItemTags.DURABILITY_ENCHANTABLE).add(net.firstwemine1.weaponry.parasol.Parasol.ITEM).add(net.firstwemine1.weaponry.blowgun.Blowgun.ITEM);
+		valueLookupBuilder(ItemTags.VANISHING_ENCHANTABLE).add(net.firstwemine1.weaponry.parasol.Parasol.ITEM).add(net.firstwemine1.weaponry.blowgun.Blowgun.ITEM);
 
 		// The hatchet chops wood and the flipped war pick mines, so they take Efficiency, Fortune and
 		// Silk Touch like an axe or pickaxe.
