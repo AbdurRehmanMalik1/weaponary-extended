@@ -4,10 +4,13 @@ import net.firstwemine1.weaponry.Weaponry;
 import net.firstwemine1.weaponry.client.crossbow.RapidCrossbowClient;
 import net.firstwemine1.weaponry.client.crossbow.RapidFill;
 import net.firstwemine1.weaponry.client.crossbow.RapidLoaded;
+import net.firstwemine1.weaponry.client.blowgun.BlowgunClient;
+import net.firstwemine1.weaponry.client.parasol.ParasolClient;
 import net.firstwemine1.weaponry.client.render.RopeDartRenderer;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -16,6 +19,10 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.firstwemine1.weaponry.client.render.ThrownWeaponRenderer;
 import net.firstwemine1.weaponry.effect.ModEffects;
 import net.firstwemine1.weaponry.entity.ModEntities;
+import net.firstwemine1.weaponry.caltrops.Caltrops;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.player.LocalPlayer;
 
 /**
@@ -34,9 +41,12 @@ public final class WeaponryClient {
 	private static final float DAZE_WOBBLE_PER_TICK = 0.04f;
 
 	public WeaponryClient(IEventBus modBus) {
+		modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() ->
+				ItemBlockRenderTypes.setRenderLayer(Caltrops.BLOCK, ChunkSectionLayer.CUTOUT)));
 		modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
 			event.registerEntityRenderer(ModEntities.THROWN_WEAPON.get(), ThrownWeaponRenderer::new);
 			event.registerEntityRenderer(ModEntities.ROPE_DART.get(), RopeDartRenderer::new);
+			event.registerEntityRenderer(Caltrops.THROWN, ThrownItemRenderer::new);
 		});
 		modBus.addListener(BowPull::register);
 		modBus.addListener(FlailSpin::register);
@@ -45,6 +55,8 @@ public final class WeaponryClient {
 		NeoForge.EVENT_BUS.addListener((ItemTooltipEvent event) -> TooltipLines.wrap(event.getItemStack(), event.getToolTip()));
 		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> wobble(Minecraft.getInstance().player));
 		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> RapidCrossbowClient.tick(Minecraft.getInstance()));
+		ParasolClient.register(modBus);
+		BlowgunClient.register(modBus);
 	}
 
 	/**

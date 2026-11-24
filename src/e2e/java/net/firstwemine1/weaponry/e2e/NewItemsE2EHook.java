@@ -1,0 +1,22 @@
+package net.firstwemine1.weaponry.e2e;
+
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+
+/**
+ * Starts the parasol and blowgun client checks. Each does nothing unless its run asks for it
+ * ({@code -Dweaponry.parasolE2E=true}, {@code -Dweaponry.blowgunE2E=true}): ./gradlew runClientParasol, runClientBlowgun.
+ */
+@EventBusSubscriber(modid = "weaponry", value = Dist.CLIENT)
+public final class NewItemsE2EHook {
+	private NewItemsE2EHook() {
+	}
+
+	@SubscribeEvent
+	public static void onClientSetup(FMLClientSetupEvent event) {
+		new ParasolClientE2E().onInitializeClient();
+		new BlowgunClientE2E().onInitializeClient();
+	}
+}

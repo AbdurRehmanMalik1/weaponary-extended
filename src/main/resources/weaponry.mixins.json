@@ -5,9 +5,11 @@
 	"mixins": [
 		"AbstractArrowAccessor",
 		"AbstractArrowMixin",
+		"AvatarMixin",
 		"CrossbowItemMixin",
 		"LivingEntityAccessor",
 		"LivingEntityMixin",
+		"ParasolPlayerMixin",
 		"PlayerMixin"
 	],
 	"injectors": {
