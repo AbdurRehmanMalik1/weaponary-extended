@@ -422,6 +422,10 @@ public class ParasolClientE2E implements ClientModInitializer {
 				level.setBlockAndUpdate(center.offset(x, -1, z), Blocks.STONE.defaultBlockState());
 			}
 		}
+		// Plains over the range, so it rains here: up at this height a cool spawn biome would snow.
+		level.getServer().getCommands().performPrefixedCommand(level.getServer().createCommandSourceStack().withLevel(level).withSuppressedOutput(),
+				"fillbiome %d %d %d %d %d %d minecraft:plains".formatted(center.getX() - 8, center.getY() - 1, center.getZ() - 8,
+						center.getX() + 8, center.getY() + 8, center.getZ() + 8));
 		player.teleportTo(center.getX() + 0.5, center.getY(), center.getZ() + 0.5);
 		player.connection.teleport(center.getX() + 0.5, center.getY(), center.getZ() + 0.5, 0, 0);
 	}
