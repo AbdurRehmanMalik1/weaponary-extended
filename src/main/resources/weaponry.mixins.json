@@ -10,6 +10,7 @@
 		"LivingEntityAccessor",
 		"LivingEntityMixin",
 		"MultishotMixin",
+		"ParasolPlayerMixin",
 		"PlayerMixin",
 		"RapidEnchantmentMixin",
 		"WeaponDiggerCategoryMixin",

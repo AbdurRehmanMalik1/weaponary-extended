@@ -11,6 +11,8 @@ import net.firstwemine1.weaponry.ability.FlailAbility;
 import net.firstwemine1.weaponry.bow.BowState;
 import net.firstwemine1.weaponry.bow.ModBows;
 import net.firstwemine1.weaponry.bow.WeaponBowItem;
+import net.firstwemine1.weaponry.client.blowgun.BlowgunClient;
+import net.firstwemine1.weaponry.client.parasol.ParasolClient;
 import net.firstwemine1.weaponry.client.render.RopeDartRenderer;
 import net.firstwemine1.weaponry.client.render.ThrownWeaponRenderer;
 import net.firstwemine1.weaponry.effect.ModEffects;
@@ -21,7 +23,11 @@ import net.firstwemine1.weaponry.item.WeaponType;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.firstwemine1.weaponry.caltrops.Caltrops;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
@@ -44,6 +50,8 @@ public class WeaponryClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		EntityRendererRegistry.register(ModEntities.THROWN_WEAPON, ThrownWeaponRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ROPE_DART, RopeDartRenderer::new);
+		EntityRendererRegistry.register(Caltrops.THROWN, ThrownItemRenderer::new);
+		BlockRenderLayerMap.INSTANCE.putBlock(Caltrops.BLOCK, RenderType.cutout());
 		for (WeaponItem item : ModItems.variants(WeaponType.WAR_PICK)) {
 			ItemProperties.register(item, WarPickAbility.FLIPPED_ID,
 					(stack, level, entity, seed) -> WarPickAbility.isFlipped(stack) ? 1 : 0);
@@ -54,6 +62,8 @@ public class WeaponryClient implements ClientModInitializer {
 		}
 		ModelLoadingPlugin.register(context -> context.addModels(RopeDartRenderer.HEAD_MODEL));
 		ModBows.all().forEach(WeaponryClient::registerBowAnimation);
+		ParasolClient.register();
+		BlowgunClient.register();
 		registerHeavyCrossbowAnimation();
 		registerRapidCrossbowAnimation();
 		ClientTickEvents.END_CLIENT_TICK.register(RapidCrossbowClient::tick);
