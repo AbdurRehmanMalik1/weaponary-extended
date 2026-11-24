@@ -33,7 +33,7 @@ abstract class LivingEntityMixin {
 	private boolean weaponry$throughShield;
 
 	/**
-	 * The sabre parry and the rope dart's PvP break, run where later Fabric API versions fire
+	 * The parasol fold, the sabre parry, the stiletto catch and the rope dart's PvP break, run where later Fabric API versions fire
 	 * {@code ALLOW_DAMAGE} (in the same order: a parried hit doesn't reach the rope dart).
 	 */
 	@Inject(method = "hurt", at = @At("HEAD"), cancellable = true)
@@ -42,7 +42,12 @@ abstract class LivingEntityMixin {
 		if (self.level.isClientSide()) {
 			return;
 		}
+		net.firstwemine1.weaponry.parasol.Parasol.onDamage(self, source);
 		if (!SabreAbility.allowDamage(self, source, amount)) {
+			cir.setReturnValue(false);
+			return;
+		}
+		if (!net.firstwemine1.weaponry.ability.StilettoAbility.allowDamage(self, source, amount)) {
 			cir.setReturnValue(false);
 			return;
 		}

@@ -10,10 +10,12 @@
 		"LivingEntityAccessor",
 		"LivingEntityMixin",
 		"MultishotMixin",
+		"ParasolPlayerMixin",
 		"PlayerMixin",
 		"RapidEnchantmentMixin",
 		"WeaponDiggerCategoryMixin",
-		"WeaponEnchantmentCategoryMixin"
+		"WeaponEnchantmentCategoryMixin",
+		"WalkNodeEvaluatorMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

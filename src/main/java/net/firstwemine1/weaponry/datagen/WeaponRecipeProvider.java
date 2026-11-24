@@ -77,6 +77,34 @@ public class WeaponRecipeProvider extends FabricRecipeProvider {
 	}
 
 	private static void crossbows(Consumer<FinishedRecipe> output) {
+		// Blowgun: bamboo on the diagonal, string at the mouth end. Bamboo dart: bamboo over string makes 4.
+		ShapedRecipeBuilder.shaped(net.firstwemine1.weaponry.blowgun.Blowgun.ITEM)
+				.pattern("  B").pattern(" B ").pattern("X  ")
+				.define('B', Items.BAMBOO).define('X', Items.STRING)
+				.unlockedBy(getHasName(Items.BAMBOO), has(Items.BAMBOO)).save(output);
+		ShapedRecipeBuilder.shaped(net.firstwemine1.weaponry.blowgun.Blowgun.dart(net.firstwemine1.weaponry.blowgun.DartType.BAMBOO), 4)
+				.pattern("B").pattern("X")
+				.define('B', Items.BAMBOO).define('X', Items.STRING)
+				.unlockedBy(getHasName(Items.BAMBOO), has(Items.BAMBOO)).save(output);
+		// The other darts: 4 bamboo darts and their ingredient make 4.
+		for (net.firstwemine1.weaponry.blowgun.DartType type : net.firstwemine1.weaponry.blowgun.DartType.values()) {
+			if (type.ingredient() == null) {
+				continue;
+			}
+			net.minecraft.data.recipes.ShapelessRecipeBuilder.shapeless(net.firstwemine1.weaponry.blowgun.Blowgun.dart(type), 4)
+					.requires(net.firstwemine1.weaponry.blowgun.Blowgun.dart(net.firstwemine1.weaponry.blowgun.DartType.BAMBOO), 4).requires(type.ingredient())
+					.unlockedBy(getHasName(type.ingredient()), has(type.ingredient())).save(output);
+		}
+		// Caltrops: five iron nuggets in an X make four.
+		ShapedRecipeBuilder.shaped(net.firstwemine1.weaponry.caltrops.Caltrops.ITEM, 4)
+				.pattern("N N").pattern(" N ").pattern("N N")
+				.define('N', Items.IRON_NUGGET)
+				.unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET)).save(output);
+		// Parasol: P = paper, X = string, B = bamboo.
+		ShapedRecipeBuilder.shaped(net.firstwemine1.weaponry.parasol.Parasol.ITEM)
+				.pattern("PPP").pattern("XBX").pattern(" B ")
+				.define('P', Items.PAPER).define('X', Items.STRING).define('B', Items.BAMBOO)
+				.unlockedBy(getHasName(Items.BAMBOO), has(Items.BAMBOO)).save(output);
 		ShapedRecipeBuilder.shaped(ModCrossbows.HEAVY)
 				.pattern("SIS").pattern("XHX").pattern("ISI")
 				.define('S', Items.STICK).define('I', Items.IRON_INGOT).define('X', Items.STRING).define('H', Items.TRIPWIRE_HOOK)
@@ -128,6 +156,7 @@ public class WeaponRecipeProvider extends FabricRecipeProvider {
 			case WAR_HAMMER -> new String[] {"MMM", "MSM", " S "};
 			case CLUB -> new String[] {" M", "S "};
 			case RAPIER -> new String[] {"  M", " M ", "MS "};
+			case STILETTO -> new String[] {" M ", " M ", "MSM"};
 			case HOOK_SWORD -> new String[] {"MM", "M ", "S "};
 			case GREATSWORD -> new String[] {" M ", "MMM", " S "};
 			case BATTLE_AXE -> new String[] {"M M", "MSM", " S "};
