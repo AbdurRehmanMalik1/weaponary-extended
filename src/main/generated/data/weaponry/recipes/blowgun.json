@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "item": "minecraft:bamboo"
+    },
+    "X": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "  B",
+    " B ",
+    "X  "
+  ],
+  "result": {
+    "item": "weaponry:blowgun"
+  }
+}

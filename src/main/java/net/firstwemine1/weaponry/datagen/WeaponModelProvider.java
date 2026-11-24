@@ -72,6 +72,14 @@ public class WeaponModelProvider extends FabricModelProvider {
 		generator.generateFlatItem(ModCrossbows.HEAVY, crossbow(ModCrossbows.HEAVY, true));
 		// The rapid crossbow doesn't take rockets, so it has no firework frame.
 		generator.generateFlatItem(ModCrossbows.RAPID, crossbow(ModCrossbows.RAPID, false));
+		generator.generateFlatItem(net.firstwemine1.weaponry.parasol.Parasol.ITEM, parasol(net.firstwemine1.weaponry.parasol.Parasol.ITEM));
+		// Caltrops: a flat item. The placed patch has its own hand-made block model (assets/.../block/caltrops.json).
+		generator.generateFlatItem(net.firstwemine1.weaponry.caltrops.Caltrops.ITEM, ModelTemplates.FLAT_ITEM);
+		// Blowgun held like a tool; the darts are flat items (also drawn in flight by DartRenderer).
+		generator.generateFlatItem(net.firstwemine1.weaponry.blowgun.Blowgun.ITEM, ModelTemplates.FLAT_HANDHELD_ITEM);
+		for (net.firstwemine1.weaponry.blowgun.DartType type : net.firstwemine1.weaponry.blowgun.DartType.values()) {
+			generator.generateFlatItem(net.firstwemine1.weaponry.blowgun.Blowgun.dart(type), ModelTemplates.FLAT_ITEM);
+		}
 	}
 
 	/** A crossbow, its three load frames and its loaded frames, switched like vanilla's crossbow model. */
@@ -121,6 +129,26 @@ public class WeaponModelProvider extends FabricModelProvider {
 				predicate.addProperty(WarPickAbility.FLIPPED_ID.toString(), 1);
 				JsonArray overrides = new JsonArray();
 				overrides.add(override(predicate, flipped));
+				return overrides;
+			}
+		};
+
+	}
+
+	/**
+	 * The parasol, held like a tool, and its open sprite ({@code parasol_open}), switched by the {@code weaponry:open}
+	 * item property while it's open. The client registers that property.
+	 */
+	private static ModelTemplate parasol(Item item) {
+		return new OverridingTemplate(new ResourceLocation("item/handheld")) {
+			@Override
+			JsonArray overrides(BiConsumer<ResourceLocation, Supplier<JsonElement>> output) {
+				ResourceLocation open = ModelTemplates.FLAT_HANDHELD_ITEM.create(ModelLocationUtils.getModelLocation(item, "_open"),
+						TextureMapping.layer0(TextureMapping.getItemTexture(item, "_open")), output);
+				JsonObject predicate = new JsonObject();
+				predicate.addProperty(net.firstwemine1.weaponry.parasol.ParasolItem.OPEN_ID.toString(), 1);
+				JsonArray overrides = new JsonArray();
+				overrides.add(override(predicate, open));
 				return overrides;
 			}
 		};

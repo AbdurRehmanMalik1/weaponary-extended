@@ -1,0 +1,63 @@
+package net.firstwemine1.weaponry.caltrops;
+
+import net.firstwemine1.weaponry.Weaponry;
+import net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
+
+/**
+ * Caltrops: an item you throw (or drop at your feet with sneak + use) that lands as a flat patch of spikes, the
+ * {@link CaltropsBlock}. Anything walking through is hurt and slowed, a sneaking player crosses safely, and mobs
+ * treat the patch as a hazard and walk around it. See pixel-art/weaponry/docs/utility-weapons.md §3.
+ */
+public final class Caltrops {
+	public static final String ID = "caltrops";
+	public static final CaltropsBlock BLOCK = new CaltropsBlock(BlockBehaviour.Properties.of(net.minecraft.world.level.material.Material.DECORATION, net.minecraft.world.level.material.MaterialColor.METAL)
+			.noCollission()
+			.instabreak()
+			.noOcclusion()
+			.sound(SoundType.CHAIN));
+	public static final CaltropsItem ITEM = new CaltropsItem(new Item.Properties().tab(net.firstwemine1.weaponry.item.ModItems.tab()).stacksTo(16));
+	public static final EntityType<ThrownCaltrops> THROWN = EntityType.Builder.<ThrownCaltrops>of(ThrownCaltrops::new, MobCategory.MISC)
+			.sized(0.25f, 0.25f)
+			.clientTrackingRange(4)
+			.updateInterval(10)
+			.build("thrown_caltrops");
+	/** "stepped on caltrops": data/weaponry/damage_type/caltrops.json. */
+	public static final net.minecraft.world.damagesource.DamageSource DAMAGE = new net.minecraft.world.damagesource.DamageSource("weaponry.caltrops");
+
+	private Caltrops() {
+	}
+
+	public static void register() {
+		Registry.register(Registry.BLOCK, Weaponry.id(ID), BLOCK);
+		Registry.register(Registry.ITEM, Weaponry.id(ID), ITEM);
+		Registry.register(Registry.ENTITY_TYPE, Weaponry.id("thrown_caltrops"), THROWN);
+		// Mobs see the patch like a sweet berry bush: something that hurts, to path around.
+		LandPathNodeTypesRegistry.register(BLOCK, BlockPathTypes.DAMAGE_OTHER, BlockPathTypes.DANGER_OTHER);
+	}
+
+	/** Whether a caltrops patch can go at {@code pos}: free (air, grass...), no water, solid ground under it. */
+	public static boolean canPlace(Level level, BlockPos pos) {
+		BlockState here = level.getBlockState(pos);
+		return here.getMaterial().isReplaceable() && level.getFluidState(pos).isEmpty() && !here.is(BLOCK)
+				&& BLOCK.defaultBlockState().canSurvive(level, pos);
+	}
+
+	/** Puts a patch down at {@code pos}, with the landing sound. */
+	public static void place(Level level, BlockPos pos) {
+		level.setBlockAndUpdate(pos, BLOCK.defaultBlockState());
+		level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 1.0f, 1.3f);
+	}
+}

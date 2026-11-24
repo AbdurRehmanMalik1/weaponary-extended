@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "weaponry:bamboo_dart"
+    },
+    {
+      "item": "weaponry:bamboo_dart"
+    },
+    {
+      "item": "weaponry:bamboo_dart"
+    },
+    {
+      "item": "weaponry:bamboo_dart"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "weaponry:ember_dart"
+  }
+}
