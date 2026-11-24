@@ -10,12 +10,17 @@
 		"LivingEntityAccessor",
 		"LivingEntityMixin",
 		"MultishotMixin",
+		"ParasolPlayerMixin",
 		"PlayerMixin",
 		"RapidEnchantmentMixin",
 		"WeaponDiggerCategoryMixin",
-		"WeaponEnchantmentCategoryMixin"
+		"WeaponEnchantmentCategoryMixin",
+		"WalkNodeEvaluatorMixin"
 	],
 	"client": [
+		"client.LevelRendererMixin",
+		"client.MouseHandlerMixin",
+		"client.PlayerRendererLayersMixin",
 		"client.AbstractClientPlayerMixin",
 		"client.DevMultiplayerMixin",
 		"client.HumanoidModelMixin",

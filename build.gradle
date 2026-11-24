@@ -123,16 +123,33 @@ loom {
 			vmArg "-Dweaponry.clientE2E=true"
 			vmArg "-Dweaponry.e2eSuite=${project.findProperty('e2eSuite') ?: 'all'}"
 		}
+		// The parasol and blowgun client checks: ./gradlew runClientParasol, runClientBlowgun.
+		clientParasol {
+			client()
+			name "Client Parasol"
+			source sourceSets.e2e
+			runDir "build/run/clientParasol"
+			programArgs "--username", "Player1"
+			vmArg "-Dweaponry.parasolE2E=true"
+		}
+		clientBlowgun {
+			client()
+			name "Client Blowgun"
+			source sourceSets.e2e
+			runDir "build/run/clientBlowgun"
+			programArgs "--username", "Player1"
+			vmArg "-Dweaponry.blowgunE2E=true"
+		}
 	}
 }
 
 afterEvaluate {
-	tasks.named("runClientE2E") {
-		def options = file("build/run/clientE2E/options.txt")
+	["runClientE2E", "runClientParasol", "runClientBlowgun"].each { name -> tasks.named(name) {
+		def options = file("build/run/${name.substring(3, 4).toLowerCase()}${name.substring(4)}/options.txt")
 		doFirst {
 			// Quiet, no first-launch screens, and a window in the background doesn't pause the game.
 			options.parentFile.mkdirs()
 			options.text = "pauseOnLostFocus:false\nsoundCategory_master:0.0\ntutorialStep:none\nskipMultiplayerWarning:true\n"
 		}
-	}
+	} }
 }

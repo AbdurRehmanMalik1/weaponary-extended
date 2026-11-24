@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "weaponry:bamboo_dart"
+    },
+    {
+      "item": "weaponry:bamboo_dart"
+    },
+    {
+      "item": "weaponry:bamboo_dart"
+    },
+    {
+      "item": "weaponry:bamboo_dart"
+    },
+    {
+      "item": "minecraft:pufferfish"
+    }
+  ],
+  "result": {
+    "item": "weaponry:numbing_dart",
+    "count": 4
+  }
+}

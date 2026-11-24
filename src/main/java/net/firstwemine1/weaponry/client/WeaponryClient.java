@@ -11,6 +11,8 @@ import net.firstwemine1.weaponry.ability.WarPickAbility;
 import net.firstwemine1.weaponry.bow.BowState;
 import net.firstwemine1.weaponry.bow.ModBows;
 import net.firstwemine1.weaponry.bow.WeaponBowItem;
+import net.firstwemine1.weaponry.client.blowgun.BlowgunClient;
+import net.firstwemine1.weaponry.client.parasol.ParasolClient;
 import net.firstwemine1.weaponry.client.render.RopeDartRenderer;
 import net.firstwemine1.weaponry.client.render.ThrownWeaponRenderer;
 import net.firstwemine1.weaponry.effect.ModEffects;
@@ -27,6 +29,10 @@ import net.fabricmc.fabric.api.object.builder.v1.client.model.FabricModelPredica
 import net.firstwemine1.weaponry.entity.SpawnPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.firstwemine1.weaponry.caltrops.Caltrops;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -50,6 +56,8 @@ public class WeaponryClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		EntityRendererRegistry.INSTANCE.register(ModEntities.THROWN_WEAPON, (dispatcher, context) -> new ThrownWeaponRenderer(dispatcher));
 		EntityRendererRegistry.INSTANCE.register(ModEntities.ROPE_DART, (dispatcher, context) -> new RopeDartRenderer(dispatcher));
+		EntityRendererRegistry.INSTANCE.register(Caltrops.THROWN, (dispatcher, context) -> new ThrownItemRenderer<>(dispatcher, context.getItemRenderer()));
+		BlockRenderLayerMap.INSTANCE.putBlock(Caltrops.BLOCK, RenderType.cutout());
 		for (WeaponItem item : ModItems.variants(WeaponType.WAR_PICK)) {
 			FabricModelPredicateProviderRegistry.register(item, WarPickAbility.FLIPPED_ID,
 					(stack, level, entity) -> WarPickAbility.isFlipped(stack) ? 1 : 0);
@@ -60,6 +68,8 @@ public class WeaponryClient implements ClientModInitializer {
 		}
 		ModelLoadingRegistry.INSTANCE.registerModelProvider((manager, out) -> out.accept(RopeDartRenderer.HEAD_MODEL));
 		ModBows.all().forEach(WeaponryClient::registerBowAnimation);
+		ParasolClient.register();
+		BlowgunClient.register();
 		registerHeavyCrossbowAnimation();
 		registerRapidCrossbowAnimation();
 		ClientTickEvents.END_CLIENT_TICK.register(RapidCrossbowClient::tick);
