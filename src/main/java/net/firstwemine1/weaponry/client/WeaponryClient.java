@@ -13,6 +13,8 @@ import net.firstwemine1.weaponry.ability.FlailAbility;
 import net.firstwemine1.weaponry.bow.BowState;
 import net.firstwemine1.weaponry.bow.ModBows;
 import net.firstwemine1.weaponry.bow.WeaponBowItem;
+import net.firstwemine1.weaponry.client.blowgun.BlowgunClient;
+import net.firstwemine1.weaponry.client.parasol.ParasolClient;
 import net.firstwemine1.weaponry.client.render.RopeDartRenderer;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
@@ -31,6 +33,10 @@ import net.firstwemine1.weaponry.item.ModComponents;
 import net.firstwemine1.weaponry.item.ModItems;
 import net.firstwemine1.weaponry.item.WeaponItem;
 import net.firstwemine1.weaponry.item.WeaponType;
+import net.firstwemine1.weaponry.caltrops.Caltrops;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
@@ -54,10 +60,12 @@ public final class WeaponryClient {
 		modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
 			registerHeavyCrossbowAnimation();
 			registerRapidCrossbowAnimation();
+			ItemBlockRenderTypes.setRenderLayer(Caltrops.BLOCK, RenderType.cutout());
 		}));
 		modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
 			event.registerEntityRenderer(ModEntities.THROWN_WEAPON.get(), ThrownWeaponRenderer::new);
 			event.registerEntityRenderer(ModEntities.ROPE_DART.get(), RopeDartRenderer::new);
+			event.registerEntityRenderer(Caltrops.THROWN, ThrownItemRenderer::new);
 		});
 		// The item property map isn't thread-safe, so register on the main thread.
 		modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
@@ -75,6 +83,8 @@ public final class WeaponryClient {
 		NeoForge.EVENT_BUS.addListener((ItemTooltipEvent event) -> TooltipLines.wrap(event.getItemStack(), event.getToolTip()));
 		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> wobble(Minecraft.getInstance().player));
 		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> RapidCrossbowClient.tick(Minecraft.getInstance()));
+		ParasolClient.register(modBus);
+		BlowgunClient.register(modBus);
 	}
 
 	/**

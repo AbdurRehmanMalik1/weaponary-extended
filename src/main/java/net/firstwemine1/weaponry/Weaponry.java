@@ -2,12 +2,15 @@ package net.firstwemine1.weaponry;
 
 import com.mojang.logging.LogUtils;
 import net.firstwemine1.weaponry.ability.Abilities;
+import net.firstwemine1.weaponry.blowgun.Blowgun;
 import net.firstwemine1.weaponry.bow.ModBows;
+import net.firstwemine1.weaponry.caltrops.Caltrops;
 import net.firstwemine1.weaponry.crossbow.ModCrossbows;
 import net.firstwemine1.weaponry.effect.ModEffects;
 import net.firstwemine1.weaponry.entity.ModEntities;
 import net.firstwemine1.weaponry.item.ModComponents;
 import net.firstwemine1.weaponry.item.ModItems;
+import net.firstwemine1.weaponry.parasol.Parasol;
 import net.firstwemine1.weaponry.testing.TestChest;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -41,6 +44,9 @@ public final class Weaponry {
 		ModItems.register(modBus);
 		ModBows.register(modBus);
 		ModCrossbows.register(modBus);
+		Parasol.register(modBus);
+		Caltrops.register(modBus);
+		Blowgun.register(modBus);
 		ModEntities.register(modBus);
 		ModEffects.register(modBus);
 		Abilities.register();
