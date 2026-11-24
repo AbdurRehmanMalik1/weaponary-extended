@@ -34,4 +34,16 @@ abstract class ItemInHandRendererMixin {
 	private boolean weaponry$isCharged(ItemStack stack, Operation<Boolean> original) {
 		return CrossbowPose.isCharged(stack) || original.call(stack);
 	}
+
+	/** First person: the raised blowgun is a tube from under the view out to the crosshair, not an item in the hand. */
+	@org.spongepowered.asm.mixin.injection.Inject(method = "submitArmWithItem", at = @At("HEAD"), cancellable = true)
+	private void weaponry$raisedBlowgun(net.minecraft.client.player.AbstractClientPlayer player, float partialTick, float pitch,
+			net.minecraft.world.InteractionHand hand, float swingProgress, net.minecraft.world.item.ItemStack stack, float equippedProgress,
+			com.mojang.blaze3d.vertex.PoseStack poseStack, net.minecraft.client.renderer.SubmitNodeCollector collector, int light,
+			org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+		if (net.firstwemine1.weaponry.client.blowgun.BlowgunClient.raised(player) && player.getUsedItemHand() == hand) {
+			net.firstwemine1.weaponry.client.blowgun.BlowgunClient.renderFirstPerson(poseStack, collector, light);
+			ci.cancel();
+		}
+	}
 }

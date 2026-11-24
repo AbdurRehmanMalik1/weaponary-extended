@@ -148,11 +148,20 @@
     "weaponry:diamond_gauntlets",
     "weaponry:netherite_gauntlets",
     "weaponry:rope_dart",
+    "weaponry:wooden_stiletto",
+    "weaponry:stone_stiletto",
+    "weaponry:copper_stiletto",
+    "weaponry:iron_stiletto",
+    "weaponry:golden_stiletto",
+    "weaponry:diamond_stiletto",
+    "weaponry:netherite_stiletto",
     "weaponry:selfbow",
     "weaponry:longbow",
     "weaponry:recurve_bow",
     "weaponry:horse_bow",
     "weaponry:heavy_crossbow",
-    "weaponry:rapid_crossbow"
+    "weaponry:rapid_crossbow",
+    "weaponry:parasol",
+    "weaponry:blowgun"
   ]
 }

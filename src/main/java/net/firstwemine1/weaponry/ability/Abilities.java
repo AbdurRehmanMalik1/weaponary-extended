@@ -38,6 +38,7 @@ public final class Abilities {
 			HookSwordAbility.tick(server);
 		});
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(SabreAbility::allowDamage);
+		ServerLivingEntityEvents.ALLOW_DAMAGE.register(StilettoAbility::allowDamage);
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
 			RopeDart.onDamage(entity, source, amount);
 			return true;
