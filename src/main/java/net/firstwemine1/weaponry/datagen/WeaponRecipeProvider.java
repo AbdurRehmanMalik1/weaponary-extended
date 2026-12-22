@@ -102,6 +102,26 @@ public class WeaponRecipeProvider extends FabricRecipeProvider {
 				.pattern("N N").pattern(" N ").pattern("N N")
 				.define('N', Items.IRON_NUGGET)
 				.unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET)).save(output);
+		// Buckler: iron ingots around a plank.
+		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, net.firstwemine1.weaponry.buckler.Buckler.ITEM)
+				.pattern(" I ").pattern("IPI").pattern(" I ")
+				.define('I', Items.IRON_INGOT).define('P', ItemTags.PLANKS)
+				.unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT)).save(output);
+		// Pavise: planks, an iron ingot for the boss, a stick for the prop.
+		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, net.firstwemine1.weaponry.pavise.Pavise.ITEM)
+				.pattern("PIP").pattern("PPP").pattern(" S ")
+				.define('P', ItemTags.PLANKS).define('I', Items.IRON_INGOT).define('S', Items.STICK)
+				.unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT)).save(output);
+		// Barricade: a stick frame with planks across.
+		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, net.firstwemine1.weaponry.barricade.Barricade.ITEM)
+				.pattern("S S").pattern("PSP").pattern("S S")
+				.define('S', Items.STICK).define('P', ItemTags.PLANKS)
+				.unlockedBy(getHasName(Items.STICK), has(Items.STICK)).save(output);
+		// Cheval de frise: a log with four stakes makes two.
+		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.ITEM, 2)
+				.pattern("S S").pattern(" L ").pattern("S S")
+				.define('S', Items.STICK).define('L', ItemTags.LOGS)
+				.unlockedBy(getHasName(Items.STICK), has(Items.STICK)).save(output);
 		// Parasol: P = paper, X = string, B = bamboo.
 		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, net.firstwemine1.weaponry.parasol.Parasol.ITEM)
 				.pattern("PPP").pattern("XBX").pattern(" B ")

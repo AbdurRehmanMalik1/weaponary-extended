@@ -52,6 +52,8 @@ public class WeaponryClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.ROPE_DART, RopeDartRenderer::new);
 		EntityRendererRegistry.register(Caltrops.THROWN, ThrownItemRenderer::new);
 		BlockRenderLayerMap.INSTANCE.putBlock(Caltrops.BLOCK, RenderType.cutout());
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), net.firstwemine1.weaponry.pavise.Pavise.BLOCK,
+				net.firstwemine1.weaponry.barricade.Barricade.BLOCK, net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.BLOCK);
 		for (WeaponItem item : ModItems.variants(WeaponType.WAR_PICK)) {
 			ItemProperties.register(item, WarPickAbility.FLIPPED_ID,
 					(stack, level, entity, seed) -> WarPickAbility.isFlipped(stack) ? 1 : 0);
