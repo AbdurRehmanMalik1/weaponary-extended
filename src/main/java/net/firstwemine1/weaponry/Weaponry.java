@@ -39,6 +39,10 @@ public class Weaponry implements ModInitializer {
 		Parasol.register();
 		Caltrops.register();
 		Blowgun.register();
+		net.firstwemine1.weaponry.buckler.Buckler.register();
+		net.firstwemine1.weaponry.pavise.Pavise.register();
+		net.firstwemine1.weaponry.barricade.Barricade.register();
+		net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.register();
 		ModEntities.register();
 		ModEffects.register();
 		Abilities.register();

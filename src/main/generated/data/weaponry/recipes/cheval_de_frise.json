@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "S S",
+    " L ",
+    "S S"
+  ],
+  "result": {
+    "count": 2,
+    "item": "weaponry:cheval_de_frise"
+  }
+}
