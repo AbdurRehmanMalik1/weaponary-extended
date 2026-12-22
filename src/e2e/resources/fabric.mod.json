@@ -8,7 +8,8 @@
 		"client": [
 			"net.firstwemine1.weaponry.e2e.MeleeClientE2E",
 			"net.firstwemine1.weaponry.e2e.ParasolClientE2E",
-			"net.firstwemine1.weaponry.e2e.BlowgunClientE2E"
+			"net.firstwemine1.weaponry.e2e.BlowgunClientE2E",
+			"net.firstwemine1.weaponry.e2e.HoldTheLineClientE2E"
 		]
 	},
 	"depends": {

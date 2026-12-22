@@ -41,7 +41,7 @@ abstract class LivingEntityMixin {
 	}
 
 	/**
-	 * The parasol fold, the sabre parry, the stiletto catch and the rope dart's PvP break, run where later Fabric API versions fire
+	 * The parasol fold, the buckler deflect, the sabre parry, the stiletto catch and the rope dart's PvP break, run where later Fabric API versions fire
 	 * {@code ALLOW_DAMAGE} (in the same order: a parried hit doesn't reach the rope dart).
 	 */
 	@Inject(method = "hurt", at = @At("HEAD"), cancellable = true)
@@ -51,6 +51,10 @@ abstract class LivingEntityMixin {
 			return;
 		}
 		net.firstwemine1.weaponry.parasol.Parasol.onDamage(self, source);
+		if (!net.firstwemine1.weaponry.buckler.Buckler.allowDamage(self, source, amount)) {
+			cir.setReturnValue(false);
+			return;
+		}
 		if (!SabreAbility.allowDamage(self, source, amount)) {
 			cir.setReturnValue(false);
 			return;
