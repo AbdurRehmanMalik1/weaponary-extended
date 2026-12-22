@@ -61,6 +61,14 @@ loom {
 			programArgs "--username", "Player1"
 			vmArg "-Dweaponry.parasolE2E=true"
 		}
+		clientHoldTheLine {
+			client()
+			source sourceSets.client
+			name "Client Hold the Line"
+			runDir "build/run/clientHoldTheLine"
+			programArgs "--username", "Player1"
+			vmArg "-Dweaponry.holdTheLineE2E=true"
+		}
 	}
 }
 
@@ -92,6 +100,14 @@ afterEvaluate {
 	tasks.named("runClientParasol") {
 		classpath += sourceSets.gametest.runtimeClasspath
 		def options = file("build/run/clientParasol/options.txt")
+		doFirst {
+			options.parentFile.mkdirs()
+			options.text = "onboardAccessibility:false\npauseOnLostFocus:false\nsoundCategory_master:0.0\ntutorialStep:none\n"
+		}
+	}
+	tasks.named("runClientHoldTheLine") {
+		classpath += sourceSets.gametest.runtimeClasspath
+		def options = file("build/run/clientHoldTheLine/options.txt")
 		doFirst {
 			options.parentFile.mkdirs()
 			options.text = "onboardAccessibility:false\npauseOnLostFocus:false\nsoundCategory_master:0.0\ntutorialStep:none\n"
