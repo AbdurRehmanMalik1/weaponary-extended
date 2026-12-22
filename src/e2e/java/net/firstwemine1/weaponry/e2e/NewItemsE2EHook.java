@@ -6,8 +6,9 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 /**
- * Starts the parasol and blowgun client checks. Each does nothing unless its run asks for it
- * ({@code -Dweaponry.parasolE2E=true}, {@code -Dweaponry.blowgunE2E=true}): ./gradlew runClientParasol, runClientBlowgun.
+ * Starts the parasol, blowgun and Hold the Line client checks. Each does nothing unless its run asks for it
+ * ({@code -Dweaponry.parasolE2E=true}, {@code -Dweaponry.blowgunE2E=true}, {@code -Dweaponry.holdTheLineE2E=true}):
+ * ./gradlew runClientParasol, runClientBlowgun, runClientHoldTheLine.
  */
 @Mod.EventBusSubscriber(modid = "weaponry", value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class NewItemsE2EHook {
@@ -18,5 +19,6 @@ public final class NewItemsE2EHook {
 	public static void onClientSetup(FMLClientSetupEvent event) {
 		new ParasolClientE2E().onInitializeClient();
 		new BlowgunClientE2E().onInitializeClient();
+		new HoldTheLineClientE2E().onInitializeClient();
 	}
 }
