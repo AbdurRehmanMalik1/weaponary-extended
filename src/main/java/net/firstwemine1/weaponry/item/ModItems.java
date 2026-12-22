@@ -51,6 +51,10 @@ public final class ModItems {
 					for (net.firstwemine1.weaponry.blowgun.DartType type : net.firstwemine1.weaponry.blowgun.DartType.values()) {
 						output.accept(net.firstwemine1.weaponry.blowgun.Blowgun.dart(type));
 					}
+					output.accept(net.firstwemine1.weaponry.buckler.Buckler.ITEM);
+					output.accept(net.firstwemine1.weaponry.pavise.Pavise.ITEM);
+					output.accept(net.firstwemine1.weaponry.barricade.Barricade.ITEM);
+					output.accept(net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.ITEM);
 				})
 				.build());
 	}

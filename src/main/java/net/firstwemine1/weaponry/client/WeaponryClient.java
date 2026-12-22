@@ -41,8 +41,12 @@ public final class WeaponryClient {
 	private static final float DAZE_WOBBLE_PER_TICK = 0.04f;
 
 	public WeaponryClient(IEventBus modBus) {
-		modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() ->
-				ItemBlockRenderTypes.setRenderLayer(Caltrops.BLOCK, RenderType.cutout())));
+		modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
+			ItemBlockRenderTypes.setRenderLayer(Caltrops.BLOCK, RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(net.firstwemine1.weaponry.pavise.Pavise.BLOCK, RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(net.firstwemine1.weaponry.barricade.Barricade.BLOCK, RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.BLOCK, RenderType.cutout());
+		}));
 		modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
 			event.registerEntityRenderer(ModEntities.THROWN_WEAPON.get(), ThrownWeaponRenderer::new);
 			event.registerEntityRenderer(ModEntities.ROPE_DART.get(), RopeDartRenderer::new);
