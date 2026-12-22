@@ -75,6 +75,11 @@ public class WeaponModelProvider extends FabricModelProvider {
 		generator.generateFlatItem(net.firstwemine1.weaponry.parasol.Parasol.ITEM, parasol(net.firstwemine1.weaponry.parasol.Parasol.ITEM));
 		// Caltrops: a flat item. The placed patch has its own hand-made block model (assets/.../block/caltrops.json).
 		generator.generateFlatItem(net.firstwemine1.weaponry.caltrops.Caltrops.ITEM, ModelTemplates.FLAT_ITEM);
+		// Hold the Line: flat items. The placed blocks have hand-made block models (assets/.../block/).
+		generator.generateFlatItem(net.firstwemine1.weaponry.buckler.Buckler.ITEM, ModelTemplates.FLAT_ITEM);
+		generator.generateFlatItem(net.firstwemine1.weaponry.pavise.Pavise.ITEM, ModelTemplates.FLAT_ITEM);
+		generator.generateFlatItem(net.firstwemine1.weaponry.barricade.Barricade.ITEM, ModelTemplates.FLAT_ITEM);
+		generator.generateFlatItem(net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.ITEM, ModelTemplates.FLAT_ITEM);
 		// Blowgun held like a tool; the darts are flat items (also drawn in flight by DartRenderer).
 		generator.generateFlatItem(net.firstwemine1.weaponry.blowgun.Blowgun.ITEM, ModelTemplates.FLAT_HANDHELD_ITEM);
 		for (net.firstwemine1.weaponry.blowgun.DartType type : net.firstwemine1.weaponry.blowgun.DartType.values()) {

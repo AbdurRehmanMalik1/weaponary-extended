@@ -24,6 +24,16 @@ abstract class AbstractArrowMixin {
 		return HorseBowAbility.isLight((AbstractArrow) (Object) this) ? knockback * 0.5 : knockback;
 	}
 
+	/** The barricade is an open frame: an arrow passing through isn't stuck in it. */
+	@WrapOperation(method = "tick", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/world/level/block/state/BlockState;getCollisionShape(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;"))
+	private net.minecraft.world.phys.shapes.VoxelShape weaponry$throughBarricade(net.minecraft.world.level.block.state.BlockState state,
+			net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos,
+			Operation<net.minecraft.world.phys.shapes.VoxelShape> original) {
+		return state.is(net.firstwemine1.weaponry.barricade.Barricade.BLOCK) ? net.minecraft.world.phys.shapes.Shapes.empty()
+				: original.call(state, level, pos);
+	}
+
 	/** Rapid Hits: its arrows clear the hurt cooldown, so a stream of them all land. */
 	@WrapOperation(method = "onHitEntity", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
