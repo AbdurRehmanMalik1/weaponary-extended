@@ -78,7 +78,12 @@ public final class WeaponryClient {
 			RenderingRegistry.registerEntityRenderingHandler(ModEntities.THROWN_WEAPON.get(), ThrownWeaponRenderer::new);
 			RenderingRegistry.registerEntityRenderingHandler(ModEntities.ROPE_DART.get(), RopeDartRenderer::new);
 			RenderingRegistry.registerEntityRenderingHandler(Caltrops.THROWN, manager -> new SpriteRenderer<>(manager, Minecraft.getInstance().getItemRenderer()));
-			event.enqueueWork(() -> RenderTypeLookup.setRenderLayer(Caltrops.BLOCK, RenderType.cutout()));
+			event.enqueueWork(() -> {
+				RenderTypeLookup.setRenderLayer(Caltrops.BLOCK, RenderType.cutout());
+				RenderTypeLookup.setRenderLayer(net.firstwemine1.weaponry.pavise.Pavise.BLOCK, RenderType.cutout());
+				RenderTypeLookup.setRenderLayer(net.firstwemine1.weaponry.barricade.Barricade.BLOCK, RenderType.cutout());
+				RenderTypeLookup.setRenderLayer(net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.BLOCK, RenderType.cutout());
+			});
 			// The property registry is a plain map, so it is filled on the main thread.
 			event.enqueueWork(WeaponryClient::registerItemProperties);
 		});
@@ -176,10 +181,17 @@ public final class WeaponryClient {
 
 	/**
 	 * Light Draw: right after this event vanilla slows a player using an item to 20% (unless riding). A
-	 * bow can set its own walk speed while drawing, so scale the input to end up there instead.
+	 * bow can set its own walk speed while drawing, so scale the input to end up there instead. A raised
+	 * buckler doesn't slow you at all (its Light), so its input is scaled back up to full speed.
 	 */
 	private static void bowWalkSpeed(InputUpdateEvent event) {
 		PlayerEntity player = event.getPlayer();
+		if (player.isUsingItem() && !player.isPassenger()
+				&& player.getUseItem().getItem() instanceof net.firstwemine1.weaponry.buckler.BucklerItem) {
+			event.getMovementInput().leftImpulse /= BowAbility.VANILLA_WALK_SPEED;
+			event.getMovementInput().forwardImpulse /= BowAbility.VANILLA_WALK_SPEED;
+			return;
+		}
 		WeaponBowItem bow = player.isUsingItem() && !player.isPassenger() ? ModBows.of(player.getUseItem()) : null;
 		if (bow == null) {
 			return;

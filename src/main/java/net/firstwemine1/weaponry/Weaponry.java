@@ -49,6 +49,10 @@ public final class Weaponry {
 		Parasol.register(modBus);
 		Caltrops.register(modBus);
 		Blowgun.register(modBus);
+		net.firstwemine1.weaponry.buckler.Buckler.register(modBus);
+		net.firstwemine1.weaponry.pavise.Pavise.register(modBus);
+		net.firstwemine1.weaponry.barricade.Barricade.register(modBus);
+		net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.register(modBus);
 		ModEntities.register(modBus);
 		ModEffects.register(modBus);
 		Abilities.register();
