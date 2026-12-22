@@ -62,6 +62,23 @@ public class WeaponLanguageProvider extends FabricLanguageProvider {
 		builder.add("death.attack.weaponry.caltrops", "%1$s stepped on caltrops");
 		builder.add("death.attack.weaponry.caltrops.player", "%1$s stepped on caltrops while fighting %2$s");
 		builder.add(net.firstwemine1.weaponry.blowgun.Blowgun.ITEM, "Blowgun");
+		// Hold the Line
+		builder.add(net.firstwemine1.weaponry.buckler.Buckler.ITEM, "Buckler");
+		for (int i = 0; i < net.firstwemine1.weaponry.buckler.BucklerItem.DESCRIPTION.size(); i++) {
+			builder.add(net.firstwemine1.weaponry.buckler.BucklerItem.tooltipKey(i), net.firstwemine1.weaponry.buckler.BucklerItem.DESCRIPTION.get(i));
+		}
+		builder.add(net.firstwemine1.weaponry.pavise.Pavise.BLOCK, "Pavise");
+		builder.add(net.firstwemine1.weaponry.barricade.Barricade.BLOCK, "Barricade");
+		builder.add(net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.BLOCK, "Cheval de Frise");
+		for (net.firstwemine1.weaponry.item.KitBlockItem kit : List.of(net.firstwemine1.weaponry.pavise.Pavise.ITEM,
+				net.firstwemine1.weaponry.barricade.Barricade.ITEM, net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.ITEM)) {
+			for (int i = 0; i < kit.description().size(); i++) {
+				builder.add(kit.tooltipKey(i), kit.description().get(i));
+			}
+		}
+		// "message_id" of data/weaponry/damage_type/cheval_de_frise.json
+		builder.add("death.attack.weaponry.cheval_de_frise", "%1$s was impaled on a cheval de frise");
+		builder.add("death.attack.weaponry.cheval_de_frise.player", "%1$s was impaled on a cheval de frise while fighting %2$s");
 		for (int i = 0; i < net.firstwemine1.weaponry.blowgun.BlowgunItem.DESCRIPTION.size(); i++) {
 			builder.add(net.firstwemine1.weaponry.blowgun.BlowgunItem.tooltipKey(i), net.firstwemine1.weaponry.blowgun.BlowgunItem.DESCRIPTION.get(i));
 		}

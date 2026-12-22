@@ -32,6 +32,10 @@ public class WeaponryClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		EntityRendererRegistry.register(ModEntities.THROWN_WEAPON, ThrownWeaponRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ROPE_DART, RopeDartRenderer::new);
+		EntityRendererRegistry.register(net.firstwemine1.weaponry.caltrops.Caltrops.THROWN, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+		net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlocks(net.minecraft.client.renderer.RenderType.cutout(),
+				net.firstwemine1.weaponry.caltrops.Caltrops.BLOCK, net.firstwemine1.weaponry.pavise.Pavise.BLOCK,
+				net.firstwemine1.weaponry.barricade.Barricade.BLOCK, net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.BLOCK);
 		BowPull.register();
 		FlailSpin.register();
 		RapidFill.register();
