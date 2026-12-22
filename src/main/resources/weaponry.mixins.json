@@ -5,6 +5,7 @@
 	"mixins": [
 		"AbstractArrowAccessor",
 		"AbstractArrowMixin",
+		"AbstractHorseMixin",
 		"AvatarMixin",
 		"CrossbowItemMixin",
 		"LivingEntityAccessor",
