@@ -91,7 +91,14 @@ public class HoldTheLineClientE2E {
 				&& client.getSingleplayerServer() != null && !client.getSingleplayerServer().getPlayerList().getPlayers().isEmpty());
 		run("build the scene", this::buildScene);
 		// NeoForge has no game tests, so the kit's behaviour is checked here, on the server.
-		run("behaviour checks", () -> withServer(player -> behaviourChecks()));
+		run("behaviour checks", () -> withServer(player -> {
+			try {
+				behaviourChecks();
+			} catch (RuntimeException e) {
+				Weaponry.LOGGER.error("Hold the Line E2E behaviour checks threw", e);
+				fail("the behaviour checks threw " + e);
+			}
+		}));
 		pause(40);
 		run("hide the HUD", () -> client.options.hideGui = true);
 
