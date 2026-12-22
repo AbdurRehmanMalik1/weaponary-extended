@@ -55,6 +55,10 @@ public final class TestChest {
 		for (net.firstwemine1.weaponry.blowgun.DartType type : net.firstwemine1.weaponry.blowgun.DartType.values()) {
 			weapons.add(new ItemStack(net.firstwemine1.weaponry.blowgun.Blowgun.dart(type), 16));
 		}
+		weapons.add(new ItemStack(net.firstwemine1.weaponry.buckler.Buckler.ITEM));
+		weapons.add(new ItemStack(net.firstwemine1.weaponry.pavise.Pavise.ITEM, 16));
+		weapons.add(new ItemStack(net.firstwemine1.weaponry.barricade.Barricade.ITEM, 16));
+		weapons.add(new ItemStack(net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.ITEM, 16));
 		int next = 0;
 		int index = 0;
 		for (; next < weapons.size(); index++) {

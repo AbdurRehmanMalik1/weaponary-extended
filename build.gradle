@@ -72,11 +72,13 @@ sourceSets.main.resources {
     srcDir 'src/generated/resources'
 }
 
-// Client mixins (the two-handed holding poses). The refmap maps their targets to the game's obfuscated
+// Mixins: the two-handed holding poses (client, weaponry.mixins.json); arrows through the barricade and the mount
+// jump by a cheval de frise (weaponry.common.mixins.json). The refmap maps their targets to the game's obfuscated
 // names outside the dev environment; MixinGradle also puts the config in the jar manifest and the runs.
 mixin {
     add sourceSets.main, "${mod_id}.refmap.json"
     config "${mod_id}.mixins.json"
+    config "${mod_id}.common.mixins.json"
 }
 
 
@@ -215,10 +217,23 @@ minecraft {
                 }
             }
         }
+        // ./gradlew runClientHoldTheLine: the Hold the Line client check (pavise, barricade, cheval de frise, buckler; src/e2e).
+        clientHoldTheLine {
+            parent runs.client
+            workingDirectory project.file('build/run/clientHoldTheLine')
+            args '--username', 'Player1'
+            property 'weaponry.holdTheLineE2E', 'true'
+            mods {
+                weaponry {
+                    source sourceSets.main
+                    source sourceSets.e2e
+                }
+            }
+        }
     }
 }
 
-tasks.matching { it.name in ['runClientE2E', 'runClientParasol', 'runClientBlowgun'] }.configureEach { task ->
+tasks.matching { it.name in ['runClientE2E', 'runClientParasol', 'runClientBlowgun', 'runClientHoldTheLine'] }.configureEach { task ->
     def options = file("build/run/${task.name.substring(3, 4).toLowerCase()}${task.name.substring(4)}/options.txt")
     doFirst {
         // Quiet, no first-launch screens, and a window in the background doesn't pause the game.
