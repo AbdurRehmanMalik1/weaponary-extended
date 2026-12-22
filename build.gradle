@@ -184,10 +184,18 @@ neoForge {
             programArguments.addAll '--username', 'Player1'
             systemProperty 'weaponry.blowgunE2E', 'true'
         }
+        // The Hold the Line client check (pavise, barricade, cheval de frise, buckler): ./gradlew runClientHoldTheLine.
+        clientHoldTheLine {
+            client()
+            sourceSet = sourceSets.e2e
+            gameDirectory = project.file('build/run/clientHoldTheLine')
+            programArguments.addAll '--username', 'Player1'
+            systemProperty 'weaponry.holdTheLineE2E', 'true'
+        }
     }
 }
 
-tasks.matching { it.name in ['runClientE2E', 'runClientParasol', 'runClientBlowgun'] }.configureEach { task ->
+tasks.matching { it.name in ['runClientE2E', 'runClientParasol', 'runClientBlowgun', 'runClientHoldTheLine'] }.configureEach { task ->
     def options = file("build/run/${task.name.substring(3, 4).toLowerCase()}${task.name.substring(4)}/options.txt")
     doFirst {
         // Quiet, no first-launch screens, and a window in the background doesn't pause the game.
