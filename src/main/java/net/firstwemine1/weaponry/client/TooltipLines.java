@@ -30,7 +30,9 @@ public final class TooltipLines {
 		if (!(stack.getItem() instanceof WeaponItem) && !(stack.getItem() instanceof WeaponBowItem)
 				&& !(stack.getItem() instanceof net.firstwemine1.weaponry.parasol.ParasolItem)
 				&& !(stack.getItem() instanceof net.firstwemine1.weaponry.caltrops.CaltropsItem)
-				&& !(stack.getItem() instanceof net.firstwemine1.weaponry.blowgun.BlowgunItem) && !(stack.getItem() instanceof net.firstwemine1.weaponry.blowgun.DartItem)) {
+				&& !(stack.getItem() instanceof net.firstwemine1.weaponry.blowgun.BlowgunItem) && !(stack.getItem() instanceof net.firstwemine1.weaponry.blowgun.DartItem)
+				&& !(stack.getItem() instanceof net.firstwemine1.weaponry.buckler.BucklerItem)
+				&& !(stack.getItem() instanceof net.firstwemine1.weaponry.item.KitBlockItem)) {
 			return;
 		}
 		// Creative and recipe book search build their index from tooltips on worker threads, and Font may
