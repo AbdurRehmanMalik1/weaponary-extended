@@ -88,6 +88,11 @@ public class WeaponModelProvider extends FabricModelProvider {
 				ItemModelUtils.plainModel(generator.createFlatItemModel(parasol, "_open", ModelTemplates.FLAT_HANDHELD_ITEM)),
 				ItemModelUtils.plainModel(generator.createFlatItemModel(parasol, ModelTemplates.FLAT_HANDHELD_ITEM))));
 		generator.generateFlatItem(net.firstwemine1.weaponry.caltrops.Caltrops.ITEM, ModelTemplates.FLAT_ITEM);
+		// Hold the Line: flat items. The placed blocks have hand-made block models (assets/.../block/).
+		generator.generateFlatItem(net.firstwemine1.weaponry.buckler.Buckler.ITEM, ModelTemplates.FLAT_ITEM);
+		generator.generateFlatItem(net.firstwemine1.weaponry.pavise.Pavise.ITEM, ModelTemplates.FLAT_ITEM);
+		generator.generateFlatItem(net.firstwemine1.weaponry.barricade.Barricade.ITEM, ModelTemplates.FLAT_ITEM);
+		generator.generateFlatItem(net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.ITEM, ModelTemplates.FLAT_ITEM);
 		generator.generateFlatItem(net.firstwemine1.weaponry.blowgun.Blowgun.ITEM, ModelTemplates.FLAT_HANDHELD_ITEM);
 		for (net.firstwemine1.weaponry.blowgun.DartType type : net.firstwemine1.weaponry.blowgun.DartType.values()) {
 			generator.generateFlatItem(net.firstwemine1.weaponry.blowgun.Blowgun.dart(type), ModelTemplates.FLAT_ITEM);

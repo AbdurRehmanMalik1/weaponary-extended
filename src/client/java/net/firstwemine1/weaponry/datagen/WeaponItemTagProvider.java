@@ -43,6 +43,10 @@ public class WeaponItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		builder(ItemTags.DURABILITY_ENCHANTABLE).add(net.firstwemine1.weaponry.parasol.Parasol.ITEM.builtInRegistryHolder().key()).add(net.firstwemine1.weaponry.blowgun.Blowgun.ITEM.builtInRegistryHolder().key());
 		builder(ItemTags.VANISHING_ENCHANTABLE).add(net.firstwemine1.weaponry.parasol.Parasol.ITEM.builtInRegistryHolder().key()).add(net.firstwemine1.weaponry.blowgun.Blowgun.ITEM.builtInRegistryHolder().key());
 
+		// The buckler takes Unbreaking, Mending and Curse of Vanishing.
+		builder(ItemTags.DURABILITY_ENCHANTABLE).add(net.firstwemine1.weaponry.buckler.Buckler.ITEM.builtInRegistryHolder().key());
+		builder(ItemTags.VANISHING_ENCHANTABLE).add(net.firstwemine1.weaponry.buckler.Buckler.ITEM.builtInRegistryHolder().key());
+
 		// The hatchet chops wood and the flipped war pick mines, so they take Efficiency, Fortune and
 		// Silk Touch like an axe or pickaxe.
 		for (TagKey<Item> tag : List.of(ItemTags.MINING_ENCHANTABLE, ItemTags.MINING_LOOT_ENCHANTABLE)) {
