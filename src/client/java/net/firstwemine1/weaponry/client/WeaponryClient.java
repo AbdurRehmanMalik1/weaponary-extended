@@ -32,6 +32,7 @@ public class WeaponryClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		EntityRendererRegistry.register(ModEntities.THROWN_WEAPON, ThrownWeaponRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ROPE_DART, RopeDartRenderer::new);
+		EntityRendererRegistry.register(net.firstwemine1.weaponry.caltrops.Caltrops.THROWN, net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
 		BowPull.register();
 		FlailSpin.register();
 		RapidFill.register();
