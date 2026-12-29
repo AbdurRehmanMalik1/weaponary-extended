@@ -138,7 +138,7 @@ public class WeaponItem extends Item {
 			TooltipFlag flag) {
 		int lines = type.ability().description().size();
 		for (int i = 0; i < lines; i++) {
-			tooltip.accept(Component.translatable(tooltipKey(type, i)).withStyle(ChatFormatting.GRAY));
+			tooltip.accept(Component.translatable(tooltipKey(type, i), type.ability().descriptionArgs(stack, i)).withStyle(ChatFormatting.GRAY));
 		}
 		if (type.twoHanded()) {
 			tooltip.accept(Component.translatable(TWO_HANDED_TOOLTIP_KEY).withStyle(ChatFormatting.DARK_GRAY));
