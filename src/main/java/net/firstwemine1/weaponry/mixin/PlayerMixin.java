@@ -45,6 +45,12 @@ abstract class PlayerMixin implements AttackContext {
 		weaponry$crit = false;
 	}
 
+	/** Hits outside {@code attack} (a thrown weapon, the rapier's Thrust) have no charge and count as full ones. */
+	@Inject(method = "attack", at = @At("RETURN"))
+	private void weaponry$endAttack(Entity target, CallbackInfo ci) {
+		weaponry$charge = 1.0f;
+	}
+
 	/** {@code isPassenger()} is only read by the crit check, so reporting "riding" cancels the crit. */
 	@ModifyExpressionValue(method = "attack",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;isPassenger()Z"))
