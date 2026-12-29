@@ -5,6 +5,7 @@ import java.util.concurrent.CompletableFuture;
 
 import net.firstwemine1.weaponry.bow.ModBows;
 import net.firstwemine1.weaponry.crossbow.ModCrossbows;
+import net.firstwemine1.weaponry.enchantment.ModEnchantments;
 import net.firstwemine1.weaponry.item.ModItems;
 import net.firstwemine1.weaponry.item.WeaponType;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -28,6 +29,12 @@ public class WeaponItemTagProvider extends FabricTagProvider.ItemTagProvider {
 		addAll(ItemTags.FIRE_ASPECT_ENCHANTABLE);
 		addAll(ItemTags.DURABILITY_ENCHANTABLE);
 		addAll(ItemTags.BREAKS_DECORATED_POTS);
+
+		// The mod's own enchantments (see ModEnchantments): anything that takes Smite, but the table only offers them on ours.
+		getOrCreateTagBuilder(ModEnchantments.MELEE_ENCHANTABLE).forceAddTag(ItemTags.WEAPON_ENCHANTABLE);
+		addAll(ModEnchantments.TABLE_ENCHANTABLE);
+		var ropeDarts = getOrCreateTagBuilder(ModEnchantments.ROPE_DART_ENCHANTABLE);
+		ModItems.variants(WeaponType.ROPE_DART).forEach(ropeDarts::add);
 
 		// The bows take the same enchantments as vanilla's: Power, Punch, Flame, Infinity, Unbreaking, Mending.
 		addBows(ItemTags.BOW_ENCHANTABLE);
