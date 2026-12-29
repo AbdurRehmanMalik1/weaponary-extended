@@ -5,6 +5,7 @@ import java.util.List;
 import net.firstwemine1.weaponry.Weaponry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -24,6 +25,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -125,11 +128,22 @@ public class WeaponItem extends TieredItem {
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		int lines = type.ability().description().size();
 		for (int i = 0; i < lines; i++) {
-			tooltip.add(Component.translatable(tooltipKey(type, i)).withStyle(ChatFormatting.GRAY));
+			tooltip.add(Component.translatable(tooltipKey(type, i), type.ability().descriptionArgs(stack, i)).withStyle(ChatFormatting.GRAY));
 		}
 		if (type.twoHanded()) {
 			tooltip.add(Component.translatable(TWO_HANDED_TOOLTIP_KEY).withStyle(ChatFormatting.DARK_GRAY));
 		}
+	}
+
+	/** The sword tag brings Sweeping Edge along, which does nothing on a weapon that never sweeps. */
+	@Override
+	public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+		return (type.sweeps() || !enchantment.is(Enchantments.SWEEPING_EDGE)) && super.supportsEnchantment(stack, enchantment);
+	}
+
+	@Override
+	public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+		return (type.sweeps() || !enchantment.is(Enchantments.SWEEPING_EDGE)) && super.isPrimaryItemFor(stack, enchantment);
 	}
 
 	// --- sword-like durability handling ---

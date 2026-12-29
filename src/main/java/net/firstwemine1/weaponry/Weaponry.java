@@ -7,6 +7,7 @@ import net.firstwemine1.weaponry.bow.ModBows;
 import net.firstwemine1.weaponry.caltrops.Caltrops;
 import net.firstwemine1.weaponry.crossbow.ModCrossbows;
 import net.firstwemine1.weaponry.effect.ModEffects;
+import net.firstwemine1.weaponry.enchantment.ModEnchantments;
 import net.firstwemine1.weaponry.entity.ModEntities;
 import net.firstwemine1.weaponry.item.ModComponents;
 import net.firstwemine1.weaponry.item.ModItems;
@@ -53,6 +54,7 @@ public final class Weaponry {
 		net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.register(modBus);
 		ModEntities.register(modBus);
 		ModEffects.register(modBus);
+		ModEnchantments.register(modBus);
 		Abilities.register();
 
 		if (config.testChest) {
