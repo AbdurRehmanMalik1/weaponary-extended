@@ -163,6 +163,28 @@ X H X            X H X
 I S I              D
 ```
 
+## Enchantments
+
+Defined in `data/weaponry/enchantment/*.json`; keys and the few custom effect and condition types are in the `enchantment`
+package. The reasoning is in `../mod-ideas/weaponry-enchantments.md`.
+
+| Enchantment | Levels | What it does | Not with |
+|---|---:|---|---|
+| Longline (rope dart) | III | Rope of 16 / 20 / 24 blocks instead of 12, thrown a little faster | |
+| Quick Reel (rope dart) | III | Drags at 9 / 11 / 13 blocks per second instead of 7, climbs and lowers at 4 / 5 / 6 instead of 3 | |
+| Serration | III | 15 / 30 / 45% on a full-charge hit: Bleed for 4 s, never above one stack | |
+| Venom | III | Same chance: Poison I for 5 s | |
+| Chill | III | Same chance: Slowness I for 2 s | Concussion |
+| Concussion | III | Same chance: Daze for 2 s | Chill |
+| Executioner | V | +1.25 damage per level to targets below half health | Sharpness, Smite and the other damage enchantments |
+| Siphon | III | A kill heals 1 / 2 / 3 health | Rush |
+| Rush | III | A kill gives Speed I for 2 / 4 / 6 s | Siphon |
+
+- The melee ones go on anything in `#minecraft:enchantable/weapon`, so also on vanilla's and other mods' weapons. Packs can
+  add more through `#weaponry:enchantable/melee`. The table only offers them on this mod's weapons; others need a book.
+- They come from the enchanting table and random loot, not from librarians.
+- Sweeping Edge only goes on the weapons that sweep: scimitar, greatsword, glaive and scythe.
+
 ## Credits and inspiration
 
 Not every weapon in Weaponry is an original idea, and the ones that aren't are credited here.
