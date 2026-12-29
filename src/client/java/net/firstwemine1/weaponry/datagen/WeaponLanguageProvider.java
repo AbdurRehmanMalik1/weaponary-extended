@@ -93,6 +93,25 @@ public class WeaponLanguageProvider extends FabricLanguageProvider {
 		builder.add("key.weaponry.next_dart", "Next Blowgun Dart");
 		builder.add("key.category.weaponry.weaponry", "Weaponry");
 		builder.add("subtitles.weaponry.blowgun.shoot", "Blowgun puffs");
+		// The ".desc" lines are what mods that explain enchantments (Enchantment Descriptions) look for.
+		builder.add("enchantment.weaponry.serration", "Serration");
+		builder.add("enchantment.weaponry.serration.desc", "Full-charge hits have a chance to cause Bleed.");
+		builder.add("enchantment.weaponry.venom", "Venom");
+		builder.add("enchantment.weaponry.venom.desc", "Full-charge hits have a chance to poison the target.");
+		builder.add("enchantment.weaponry.chill", "Chill");
+		builder.add("enchantment.weaponry.chill.desc", "Full-charge hits have a chance to slow the target.");
+		builder.add("enchantment.weaponry.concussion", "Concussion");
+		builder.add("enchantment.weaponry.concussion.desc", "Full-charge hits have a chance to Daze the target.");
+		builder.add("enchantment.weaponry.executioner", "Executioner");
+		builder.add("enchantment.weaponry.executioner.desc", "Deals more damage to targets below half health.");
+		builder.add("enchantment.weaponry.siphon", "Siphon");
+		builder.add("enchantment.weaponry.siphon.desc", "Heals you when you kill something with the weapon.");
+		builder.add("enchantment.weaponry.rush", "Rush");
+		builder.add("enchantment.weaponry.rush.desc", "Makes you faster for a moment when you kill something with the weapon.");
+		builder.add("enchantment.weaponry.longline", "Longline");
+		builder.add("enchantment.weaponry.longline.desc", "Gives the rope dart a longer rope.");
+		builder.add("enchantment.weaponry.quick_reel", "Quick Reel");
+		builder.add("enchantment.weaponry.quick_reel.desc", "Drags targets and climbs the rope faster.");
 		builder.add(ModEntities.THROWN_WEAPON, "Thrown Weapon");
 		builder.add(ModEntities.ROPE_DART, "Rope Dart");
 
