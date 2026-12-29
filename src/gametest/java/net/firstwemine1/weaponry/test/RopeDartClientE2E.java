@@ -137,7 +137,8 @@ public class RopeDartClientE2E implements ClientModInitializer {
 
 	private void throwDart() {
 		run("charge", () -> hold(client.options.keyUse));
-		pause(15);
+		// By the server's count, which decides whether it is thrown and can run behind the client's.
+		wait("a full charge", () -> serverPlayer().getTicksUsingItem() >= 15);
 		run("throw", () -> release(client.options.keyUse));
 	}
 
