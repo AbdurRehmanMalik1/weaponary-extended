@@ -7,6 +7,8 @@
 		"AbstractHorseMixin",
 		"CrossbowCategoryMixin",
 		"CrossbowItemMixin",
+		"EnchantedAttackMixin",
+		"EnchantedMobAttackMixin",
 		"EntityCollisionContextMixin",
 		"ItemStackMixin",
 		"LivingEntityAccessor",
@@ -15,9 +17,9 @@
 		"ParasolPlayerMixin",
 		"PlayerMixin",
 		"RapidEnchantmentMixin",
+		"WalkNodeEvaluatorMixin",
 		"WeaponDiggerCategoryMixin",
-		"WeaponEnchantmentCategoryMixin",
-		"WalkNodeEvaluatorMixin"
+		"WeaponEnchantmentCategoryMixin"
 	],
 	"client": [
 		"client.LevelRendererMixin",

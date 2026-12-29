@@ -150,11 +150,20 @@ loom {
 			programArgs "--username", "Player1"
 			vmArg "-Dweaponry.holdTheLineE2E=true"
 		}
+		// The rope dart and enchantment checks: ./gradlew runClientRopeDart.
+		clientRopeDart {
+			client()
+			name "Client Rope Dart"
+			source sourceSets.e2e
+			runDir "build/run/clientRopeDart"
+			programArgs "--username", "Player1"
+			vmArg "-Dweaponry.ropeDartE2E=true"
+		}
 	}
 }
 
 afterEvaluate {
-	["runClientE2E", "runClientParasol", "runClientBlowgun", "runClientHoldTheLine"].each { name -> tasks.named(name) {
+	["runClientE2E", "runClientParasol", "runClientBlowgun", "runClientHoldTheLine", "runClientRopeDart"].each { name -> tasks.named(name) {
 		def options = file("build/run/${name.substring(3, 4).toLowerCase()}${name.substring(4)}/options.txt")
 		doFirst {
 			// Quiet, no first-launch screens, and a window in the background doesn't pause the game.

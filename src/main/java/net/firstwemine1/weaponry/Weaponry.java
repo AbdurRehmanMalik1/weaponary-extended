@@ -6,6 +6,7 @@ import net.firstwemine1.weaponry.bow.ModBows;
 import net.firstwemine1.weaponry.caltrops.Caltrops;
 import net.firstwemine1.weaponry.crossbow.ModCrossbows;
 import net.firstwemine1.weaponry.effect.ModEffects;
+import net.firstwemine1.weaponry.enchantment.ModEnchantments;
 import net.firstwemine1.weaponry.entity.ModEntities;
 import net.firstwemine1.weaponry.item.ModItems;
 import net.firstwemine1.weaponry.parasol.Parasol;
@@ -45,6 +46,7 @@ public class Weaponry implements ModInitializer {
 		net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.register();
 		ModEntities.register();
 		ModEffects.register();
+		ModEnchantments.register();
 		Abilities.register();
 		LOGGER.info("Registered {} weapons and {} bows", ModItems.all().size(), ModBows.all().size());
 

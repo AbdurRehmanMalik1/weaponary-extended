@@ -50,6 +50,12 @@ abstract class PlayerMixin implements AttackContext {
 		weaponry$crit = false;
 	}
 
+	/** Hits outside {@code attack} (a thrown weapon, the rapier's Thrust) have no charge and count as full ones. */
+	@Inject(method = "attack", at = @At("RETURN"))
+	private void weaponry$endAttack(Entity target, CallbackInfo ci) {
+		weaponry$charge = 1.0f;
+	}
+
 	/**
 	 * The ability damage bonus. This version has no {@code Item.getAttackDamageBonus}, so it is added to
 	 * the first read of the attack damage attribute, before the charge scaling and the crit multiplier.

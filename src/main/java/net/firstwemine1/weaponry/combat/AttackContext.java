@@ -8,7 +8,8 @@ import net.minecraft.world.effect.MobEffects;
 /**
  * State of the melee attack a player is making right now, captured by {@code PlayerMixin} at the
  * start of {@code Player.attack}. Vanilla resets the attack charge before the item hooks run, so
- * abilities read it from here. Mobs always count as fully charged.
+ * abilities read it from here. Mobs, and hits made outside {@code Player.attack}, always count as
+ * fully charged.
  */
 public interface AttackContext {
 	/** Charge at which vanilla counts a hit as "strong" (sprint knockback, crits, sweeps). */

@@ -21,7 +21,7 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
 /**
- * Throw the dart on a 12-block rope (hold use at least 0.5 s). A hit on a living target tethers it
+ * Throw the dart on its rope, 12 blocks or more with Longline (hold use at least 0.5 s). A hit on a living target tethers it
  * for 5 s; holding use then drags it in. A hit on a block anchors the rope to climb. Using it again
  * reels the dart in; sneak + use lets go in any state. See {@link RopeDart}.
  */
@@ -30,6 +30,8 @@ public class RopeDartAbility implements WeaponAbility {
 	private static final int MIN_CHARGE_TICKS = 10;
 	private static final float THROW_DAMAGE_OFFSET = -1.0f;
 	private static final float POWER = 2.0f;
+	/** Added per level of Longline, so the dart reaches the end of the longer rope without dropping much. */
+	private static final float LONGLINE_POWER = 0.25f;
 
 	/** Players whose current use is a drag, not a throw charge (both sides), so releasing it never throws. */
 	private static final Set<Player> DRAGGING = Collections.newSetFromMap(new WeakHashMap<>());
@@ -37,10 +39,16 @@ public class RopeDartAbility implements WeaponAbility {
 	@Override
 	public List<String> description() {
 		return ImmutableList.of(
-				"Throw (hold use): throw the dart on a 12-block rope",
+				"Throw (hold use): throw the dart on a %s-block rope",
 				"Tether: a hit target is held for 5 s; hold use to drag it in",
 				"Grapple: a hit block anchors the rope; jump to climb, sneak to lower",
 				"Reel In (use again): pull the dart back; sneak + use to let go");
+	}
+
+	/** The rope's real length on this rope dart. */
+	@Override
+	public Object[] descriptionArgs(ItemStack stack, int line) {
+		return line == 0 ? new Object[] {(int) RopeDart.ropeLength(stack)} : new Object[0];
 	}
 
 	@Override
@@ -91,7 +99,8 @@ public class RopeDartAbility implements WeaponAbility {
 		if (!level.isClientSide()) {
 			float damage = Math.max(1.0f, weapon.attackDamage() + THROW_DAMAGE_OFFSET);
 			RopeDart dart = new RopeDart(level, player, stack, damage);
-			dart.shootFromRotation(player, player.xRot, player.yRot, 0.0f, POWER, 1.0f);
+			dart.shootFromRotation(player, player.xRot, player.yRot, 0.0f,
+					POWER + LONGLINE_POWER * RopeDart.longline(stack), 1.0f);
 			level.addFreshEntity(dart);
 			level.playSound(null, dart, SoundEvents.FISHING_BOBBER_THROW, SoundSource.PLAYERS, 1.0f, 0.6f);
 		}
