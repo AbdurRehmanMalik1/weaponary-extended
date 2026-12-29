@@ -9,6 +9,7 @@ import net.firstwemine1.weaponry.crossbow.ModCrossbows;
 import net.firstwemine1.weaponry.client.WeaponryClient;
 import net.firstwemine1.weaponry.combat.CombatEvents;
 import net.firstwemine1.weaponry.effect.ModEffects;
+import net.firstwemine1.weaponry.enchantment.ModEnchantments;
 import net.firstwemine1.weaponry.entity.ModEntities;
 import net.firstwemine1.weaponry.item.ModItems;
 import net.firstwemine1.weaponry.parasol.Parasol;
@@ -55,6 +56,7 @@ public final class Weaponry {
 		net.firstwemine1.weaponry.chevaldefrise.ChevalDeFrise.register(modBus);
 		ModEntities.register(modBus);
 		ModEffects.register(modBus);
+		ModEnchantments.register(modBus);
 		Abilities.register();
 		CombatEvents.register();
 

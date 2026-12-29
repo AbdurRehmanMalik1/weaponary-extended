@@ -9,6 +9,7 @@ import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import net.firstwemine1.weaponry.Weaponry;
 import net.firstwemine1.weaponry.ability.WarPickAbility;
+import net.firstwemine1.weaponry.enchantment.WeaponEnchantment;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -29,6 +30,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -145,7 +147,7 @@ public class WeaponItem extends TieredItem {
 	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
 		int lines = type.ability().description().size();
 		for (int i = 0; i < lines; i++) {
-			tooltip.add(new TranslatableComponent(tooltipKey(type, i)).withStyle(ChatFormatting.GRAY));
+			tooltip.add(new TranslatableComponent(tooltipKey(type, i), type.ability().descriptionArgs(stack, i)).withStyle(ChatFormatting.GRAY));
 		}
 		if (type.twoHanded()) {
 			tooltip.add(new TranslatableComponent(TWO_HANDED_TOOLTIP_KEY).withStyle(ChatFormatting.DARK_GRAY));
@@ -166,6 +168,13 @@ public class WeaponItem extends TieredItem {
 	 */
 	@Override
 	public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
+		// The sword enchantments bring Sweeping Edge along, which does nothing on a weapon that never sweeps.
+		if (enchantment == Enchantments.SWEEPING_EDGE && !type.sweeps()) {
+			return false;
+		}
+		if (enchantment instanceof WeaponEnchantment) {
+			return enchantment.canEnchant(stack);
+		}
 		return enchantment.category == EnchantmentCategory.WEAPON
 				|| enchantment.category == EnchantmentCategory.DIGGER && type.ability().diggerEnchantable()
 				|| super.canApplyAtEnchantingTable(stack, enchantment);
