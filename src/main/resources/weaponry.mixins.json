@@ -7,6 +7,8 @@
 		"AbstractHorseMixin",
 		"CrossbowCategoryMixin",
 		"CrossbowItemMixin",
+		"EnchantedAttackMixin",
+		"EnchantedMobAttackMixin",
 		"ItemStackMixin",
 		"LivingEntityAccessor",
 		"LivingEntityMixin",
