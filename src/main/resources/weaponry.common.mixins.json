@@ -6,7 +6,9 @@
 	"refmap": "weaponry.refmap.json",
 	"mixins": [
 		"AbstractArrowMixin",
-		"AbstractHorseMixin"
+		"AbstractHorseMixin",
+		"EnchantedAttackMixin",
+		"EnchantedMobAttackMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
