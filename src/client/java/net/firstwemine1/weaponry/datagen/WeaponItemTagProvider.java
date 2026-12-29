@@ -5,6 +5,7 @@ import java.util.concurrent.CompletableFuture;
 
 import net.firstwemine1.weaponry.bow.ModBows;
 import net.firstwemine1.weaponry.crossbow.ModCrossbows;
+import net.firstwemine1.weaponry.enchantment.ModEnchantments;
 import net.firstwemine1.weaponry.item.ModItems;
 import net.firstwemine1.weaponry.item.WeaponType;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -24,11 +25,20 @@ public class WeaponItemTagProvider extends FabricTagProvider.ItemTagProvider {
 	protected void addTags(HolderLookup.Provider registries) {
 		// The old enchantable/sword tag is split; melee_weapon is its non-sweep half (knockback, looting, ...).
 		addAll(ItemTags.MELEE_WEAPON_ENCHANTABLE);
+		// Sweeping Edge has a tag of its own: only for the weapons that sweep.
+		var sweeping = valueLookupBuilder(ItemTags.SWEEPING_ENCHANTABLE);
+		ModItems.all().stream().filter(item -> item.type().sweeps()).forEach(sweeping::add);
 		addAll(ItemTags.SHARP_WEAPON_ENCHANTABLE);
 		addAll(ItemTags.WEAPON_ENCHANTABLE);
 		addAll(ItemTags.FIRE_ASPECT_ENCHANTABLE);
 		addAll(ItemTags.DURABILITY_ENCHANTABLE);
 		addAll(ItemTags.BREAKS_DECORATED_POTS);
+
+		// The mod's own enchantments (see ModEnchantments): anything that takes Smite, but the table only offers them on ours.
+		valueLookupBuilder(ModEnchantments.MELEE_ENCHANTABLE).forceAddTag(ItemTags.WEAPON_ENCHANTABLE);
+		addAll(ModEnchantments.TABLE_ENCHANTABLE);
+		var ropeDarts = valueLookupBuilder(ModEnchantments.ROPE_DART_ENCHANTABLE);
+		ModItems.variants(WeaponType.ROPE_DART).forEach(ropeDarts::add);
 
 		// The bows take the same enchantments as vanilla's: Power, Punch, Flame, Infinity, Unbreaking, Mending.
 		addBows(ItemTags.BOW_ENCHANTABLE);

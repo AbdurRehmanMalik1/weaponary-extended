@@ -45,6 +45,12 @@ abstract class PlayerMixin implements AttackContext {
 		weaponry$crit = false;
 	}
 
+	/** Hits outside {@code attack} (a thrown weapon, the rapier's Thrust) have no charge and count as full ones. */
+	@Inject(method = "attack", at = @At("RETURN"))
+	private void weaponry$endAttack(Entity target, CallbackInfo ci) {
+		weaponry$charge = 1.0f;
+	}
+
 	/** No crits with a weapon that disallows them (the lance). */
 	@ModifyReturnValue(method = "canCriticalAttack", at = @At("RETURN"))
 	private boolean weaponry$blockCrit(boolean crit) {
