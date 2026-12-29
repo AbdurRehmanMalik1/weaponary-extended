@@ -181,10 +181,18 @@ neoForge {
             programArguments.addAll '--username', 'Player1'
             systemProperty 'weaponry.holdTheLineE2E', 'true'
         }
+        // The rope dart and enchantment checks: ./gradlew runClientRopeDart.
+        clientRopeDart {
+            client()
+            sourceSet = sourceSets.e2e
+            gameDirectory = project.file('build/run/clientRopeDart')
+            programArguments.addAll '--username', 'Player1'
+            systemProperty 'weaponry.ropeDartE2E', 'true'
+        }
     }
 }
 
-tasks.matching { it.name in ['runClientE2E', 'runClientParasol', 'runClientBlowgun', 'runClientHoldTheLine'] }.configureEach { task ->
+tasks.matching { it.name in ['runClientE2E', 'runClientParasol', 'runClientBlowgun', 'runClientHoldTheLine', 'runClientRopeDart'] }.configureEach { task ->
     def options = file("build/run/${task.name.substring(3, 4).toLowerCase()}${task.name.substring(4)}/options.txt")
     doFirst {
         // Quiet, no first-launch screens, and a window in the background doesn't pause the game.
