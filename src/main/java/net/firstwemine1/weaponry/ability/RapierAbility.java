@@ -3,6 +3,7 @@ package net.firstwemine1.weaponry.ability;
 import com.google.common.collect.ImmutableList;
 import java.util.List;
 
+import net.firstwemine1.weaponry.enchantment.ModEnchantments;
 import net.firstwemine1.weaponry.item.WeaponAbility;
 import net.firstwemine1.weaponry.item.WeaponItem;
 import net.firstwemine1.weaponry.item.WeaponType;
@@ -53,7 +54,7 @@ public class RapierAbility implements WeaponAbility {
 	private static void thrust(World level, PlayerEntity player, LivingEntity target, ItemStack stack, WeaponItem weapon) {
 		DamageSource source = DamageSource.playerAttack(player);
 		float damage = weapon.attackDamage() + BONUS_DAMAGE * weapon.abilityStrength()
-				+ EnchantmentHelper.getDamageBonus(stack, target.getMobType());
+				+ EnchantmentHelper.getDamageBonus(stack, target.getMobType()) + ModEnchantments.damageBonus(stack, target);
 		int fireAspect = EnchantmentHelper.getFireAspect(player);
 		if (target.hurt(source, damage)) {
 			Abilities.knockbackFrom(target, player, KNOCKBACK);
@@ -62,6 +63,7 @@ public class RapierAbility implements WeaponAbility {
 			}
 			EnchantmentHelper.doPostHurtEffects(target, player);
 			EnchantmentHelper.doPostDamageEffects(player, target);
+			ModEnchantments.afterHit(stack, player, target);
 			player.setLastHurtMob(target);
 		}
 		level.playSound(null, player.getX(), player.getY(), player.getZ(),

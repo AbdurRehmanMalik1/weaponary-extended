@@ -5,6 +5,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 import net.firstwemine1.weaponry.combat.Motion;
+import net.firstwemine1.weaponry.enchantment.ModEnchantments;
 import net.firstwemine1.weaponry.item.ModItems;
 import net.firstwemine1.weaponry.item.WeaponItem;
 import net.firstwemine1.weaponry.item.WeaponMaterial;
@@ -59,16 +60,26 @@ import net.minecraftforge.fml.network.NetworkHooks;
  * {@code ThrownWeapon} does.
  */
 public class RopeDart extends AbstractArrowEntity implements IEntityAdditionalSpawnData {
+	/** The plain rope; each level of Longline adds {@link #LONGLINE_LENGTH}. */
 	public static final double ROPE_LENGTH = 12.0;
-	/** A tether stretched past this snaps. */
-	public static final double SNAP_LENGTH = 16.0;
+	public static final double LONGLINE_LENGTH = 4.0;
+	/** A tether stretched this far past the rope's length snaps. */
+	public static final double SNAP_SLACK = 4.0;
+	/** The highest level of Longline and Quick Reel that counts, which is their maximum level (commands can go higher). */
+	private static final int MAX_LEVEL = 3;
+	/** How far away a dart can be from its thrower, with some room to spare. */
+	private static final double SEARCH_RANGE = ROPE_LENGTH + MAX_LEVEL * LONGLINE_LENGTH + SNAP_SLACK + 4.0;
 	private static final int TETHER_TICKS = 100;
 	private static final double DRAG_SPEED = 0.35;
+	/** Added to the drag speed per level of Quick Reel. */
+	private static final double REEL_DRAG_SPEED = 0.1;
 	/** Dragging stops this close, so the target isn't pulled into you. */
 	private static final double DRAG_STOP = 2.0;
 	private static final int DRAG_TICKS_PER_DURABILITY = 10;
 	/** Ladder climbing speed, blocks per tick. */
 	private static final double CLIMB_SPEED = 0.15;
+	/** Added to the climbing and lowering speed per level of Quick Reel. */
+	private static final double REEL_CLIMB_SPEED = 0.05;
 	private static final double MIN_ROPE = 1.0;
 	/** Damage from the thrower in one hit that frees a tethered player. */
 	private static final float PVP_BREAK_DAMAGE = 4.0f;
@@ -114,6 +125,39 @@ public class RopeDart extends AbstractArrowEntity implements IEntityAdditionalSp
 		return entityData.get(DATA_ITEM);
 	}
 
+	/** Longline's level on a rope dart, 0 to 3. */
+	public static int longline(ItemStack stack) {
+		return Math.min(MAX_LEVEL, ModEnchantments.level(stack, ModEnchantments.LONGLINE));
+	}
+
+	/** How long this rope dart's rope is, in blocks. */
+	public static double ropeLength(ItemStack stack) {
+		return ROPE_LENGTH + LONGLINE_LENGTH * longline(stack);
+	}
+
+	/** The rope of the dart that was thrown, whatever its thrower holds now. */
+	public double maxRope() {
+		return ropeLength(getItem());
+	}
+
+	private double snapLength() {
+		return maxRope() + SNAP_SLACK;
+	}
+
+	private int quickReel() {
+		return Math.min(MAX_LEVEL, ModEnchantments.level(getItem(), ModEnchantments.QUICK_REEL));
+	}
+
+	/** Blocks per tick a target is dragged at. */
+	public double dragSpeed() {
+		return DRAG_SPEED + REEL_DRAG_SPEED * quickReel();
+	}
+
+	/** Blocks per tick the thrower climbs and lowers at. */
+	public double climbSpeed() {
+		return CLIMB_SPEED + REEL_CLIMB_SPEED * quickReel();
+	}
+
 	public boolean isAnchored() {
 		return entityData.get(DATA_ANCHORED);
 	}
@@ -133,7 +177,7 @@ public class RopeDart extends AbstractArrowEntity implements IEntityAdditionalSp
 	@Nullable
 	public static RopeDart of(PlayerEntity player) {
 		List<RopeDart> darts = player.level.getEntitiesOfClass(RopeDart.class,
-				player.getBoundingBox().inflate(SNAP_LENGTH + 4.0), dart -> dart.getOwner() == player && !dart.removed);
+				player.getBoundingBox().inflate(SEARCH_RANGE), dart -> dart.getOwner() == player && !dart.removed);
 		return darts.isEmpty() ? null : darts.get(0);
 	}
 
@@ -194,7 +238,7 @@ public class RopeDart extends AbstractArrowEntity implements IEntityAdditionalSp
 		double distance = owner.distanceTo(this);
 		if (isAnchored()) {
 			// The anchor block was broken (the arrow started falling), or the thrower got away somehow.
-			if (!inGround || distance > SNAP_LENGTH) {
+			if (!inGround || distance > snapLength()) {
 				reelIn();
 				return;
 			}
@@ -205,7 +249,7 @@ public class RopeDart extends AbstractArrowEntity implements IEntityAdditionalSp
 		} else if (inGround) {
 			entityData.set(DATA_ANCHORED, true);
 			hurtHeldDart(owner, 1);
-		} else if (distance > ROPE_LENGTH) {
+		} else if (distance > maxRope()) {
 			// The rope ran out: the dart falls short and comes back.
 			reelIn();
 		}
@@ -224,7 +268,7 @@ public class RopeDart extends AbstractArrowEntity implements IEntityAdditionalSp
 			return;
 		}
 		double distance = owner.distanceTo(target);
-		if (distance > SNAP_LENGTH) {
+		if (distance > snapLength()) {
 			snap();
 			return;
 		}
@@ -233,18 +277,18 @@ public class RopeDart extends AbstractArrowEntity implements IEntityAdditionalSp
 		if (dragging && distance > DRAG_STOP) {
 			if (heavy(target)) {
 				// Too heavy to move: reeling in pulls the thrower to it instead.
-				push(owner, target.position().subtract(owner.position()).normalize().scale(DRAG_SPEED));
+				push(owner, target.position().subtract(owner.position()).normalize().scale(dragSpeed()));
 			} else {
 				double resistance = target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
-				push(target, owner.position().subtract(target.position()).normalize().scale(DRAG_SPEED * (1.0 - resistance)));
+				push(target, owner.position().subtract(target.position()).normalize().scale(dragSpeed() * (1.0 - resistance)));
 			}
 			if (++dragTicks % DRAG_TICKS_PER_DURABILITY == 0 && !hurtHeldDart(owner, 1)) {
 				reelIn();
 			}
-		} else if (distance > ROPE_LENGTH) {
+		} else if (distance > maxRope()) {
 			// Held at the end of the rope, like a lead.
 			Vector3d back = owner.position().subtract(target.position()).normalize();
-			push(target, back.scale(Math.min(0.6, (distance - ROPE_LENGTH) * 0.4)));
+			push(target, back.scale(Math.min(0.6, (distance - maxRope()) * 0.4)));
 		}
 	}
 
@@ -281,7 +325,7 @@ public class RopeDart extends AbstractArrowEntity implements IEntityAdditionalSp
 			return;
 		}
 		PlayerEntity attacker = (PlayerEntity) source.getEntity();
-		for (RopeDart dart : hurt.level.getEntitiesOfClass(RopeDart.class, hurt.getBoundingBox().inflate(SNAP_LENGTH + 4.0))) {
+		for (RopeDart dart : hurt.level.getEntitiesOfClass(RopeDart.class, hurt.getBoundingBox().inflate(SEARCH_RANGE))) {
 			LivingEntity target = dart.tetherTarget();
 			Entity owner = dart.getOwner();
 			boolean victimHitsBack = owner == hurt && target == attacker;
@@ -296,12 +340,12 @@ public class RopeDart extends AbstractArrowEntity implements IEntityAdditionalSp
 
 	private void hang(PlayerEntity owner) {
 		if (ropeLength < 0) {
-			ropeLength = Math.min(ROPE_LENGTH, owner.position().distanceTo(position()));
+			ropeLength = Math.min(maxRope(), owner.position().distanceTo(position()));
 		}
 		if (owner.jumping) {
-			ropeLength = Math.max(MIN_ROPE, ropeLength - CLIMB_SPEED);
+			ropeLength = Math.max(MIN_ROPE, ropeLength - climbSpeed());
 		} else if (owner.isShiftKeyDown()) {
-			ropeLength = Math.min(ROPE_LENGTH, ropeLength + CLIMB_SPEED);
+			ropeLength = Math.min(maxRope(), ropeLength + climbSpeed());
 		}
 
 		Vector3d fromAnchor = owner.position().subtract(position());
@@ -329,12 +373,13 @@ public class RopeDart extends AbstractArrowEntity implements IEntityAdditionalSp
 		DamageSource source = DamageSource.thrown(this, owner == null ? this : owner);
 		float amount = damage;
 		if (target instanceof LivingEntity) {
-			amount += EnchantmentHelper.getDamageBonus(weapon, ((LivingEntity) target).getMobType());
+			amount += EnchantmentHelper.getDamageBonus(weapon, ((LivingEntity) target).getMobType()) + ModEnchantments.damageBonus(weapon, target);
 		}
 		boolean hurt = target.hurt(source, amount);
 		if (hurt && target instanceof LivingEntity && owner instanceof LivingEntity) {
 			EnchantmentHelper.doPostHurtEffects((LivingEntity) target, owner);
 			EnchantmentHelper.doPostDamageEffects((LivingEntity) owner, target);
+			ModEnchantments.afterHit(weapon, (LivingEntity) owner, target);
 		}
 		playSound(SoundEvents.TRIDENT_HIT, 1.0f, 1.3f);
 		if (level.isClientSide()) {

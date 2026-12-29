@@ -8,6 +8,7 @@ import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import net.firstwemine1.weaponry.Weaponry;
 import net.firstwemine1.weaponry.ability.WarPickAbility;
+import net.firstwemine1.weaponry.enchantment.WeaponEnchantment;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.ITextComponent;
@@ -27,6 +28,7 @@ import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.UseAction;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentType;
+import net.minecraft.enchantment.Enchantments;
 import net.minecraft.world.World;
 import net.minecraft.block.BlockState;
 
@@ -124,7 +126,7 @@ public class WeaponItem extends TieredItem {
 	public void appendHoverText(ItemStack stack, @Nullable World level, List<ITextComponent> tooltip, ITooltipFlag flag) {
 		int lines = type.ability().description().size();
 		for (int i = 0; i < lines; i++) {
-			tooltip.add(new TranslationTextComponent(tooltipKey(type, i)).withStyle(TextFormatting.GRAY));
+			tooltip.add(new TranslationTextComponent(tooltipKey(type, i), type.ability().descriptionArgs(stack, i)).withStyle(TextFormatting.GRAY));
 		}
 		if (type.twoHanded()) {
 			tooltip.add(new TranslationTextComponent(TWO_HANDED_TOOLTIP_KEY).withStyle(TextFormatting.DARK_GRAY));
@@ -145,6 +147,13 @@ public class WeaponItem extends TieredItem {
 	 */
 	@Override
 	public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
+		// The sword enchantments bring Sweeping Edge along, which does nothing on a weapon that never sweeps.
+		if (enchantment == Enchantments.SWEEPING_EDGE && !type.sweeps()) {
+			return false;
+		}
+		if (enchantment instanceof WeaponEnchantment) {
+			return enchantment.canEnchant(stack);
+		}
 		return enchantment.category == EnchantmentType.WEAPON
 				|| enchantment.category == EnchantmentType.DIGGER && type.ability().diggerEnchantable()
 				|| super.canApplyAtEnchantingTable(stack, enchantment);

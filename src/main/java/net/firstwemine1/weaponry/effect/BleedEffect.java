@@ -61,4 +61,15 @@ public class BleedEffect extends Effect {
 		int amplifier = current == null ? 0 : Math.min(MAX_STACKS - 1, current.getAmplifier() + 1);
 		target.addEffect(new EffectInstance(ModEffects.BLEED.get(), duration(material), amplifier));
 	}
+
+	/** One stack of bleed, refreshed but never raised: a target that already has more is left alone (Serration). */
+	public static void applySingle(LivingEntity target, LivingEntity source, int ticks) {
+		if (isImmune(target) || target.level.isClientSide()) {
+			return;
+		}
+		EffectInstance current = target.getEffect(ModEffects.BLEED.get());
+		if (current == null || current.getAmplifier() == 0) {
+			target.addEffect(new EffectInstance(ModEffects.BLEED.get(), ticks, 0));
+		}
+	}
 }

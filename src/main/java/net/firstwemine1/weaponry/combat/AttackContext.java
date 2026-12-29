@@ -13,7 +13,8 @@ import net.minecraft.entity.player.PlayerEntity;
 /**
  * State of the melee attack a player is making right now, captured from Forge's
  * {@code AttackEntityEvent} at the start of {@code Player.attack} (see {@link CombatEvents}). Abilities
- * read the charge and sprint from here. Mobs always count as fully charged.
+ * read the charge and sprint from here. Mobs, and hits made outside
+ * {@code Player.attack}, always count as fully charged.
  */
 public final class AttackContext {
 	/** Charge at which vanilla counts a hit as "strong" (sprint knockback, crits, sweeps). */
@@ -22,7 +23,7 @@ public final class AttackContext {
 	private static final Map<PlayerEntity, State> STATES = new WeakHashMap<>();
 
 	private static final class State {
-		final float charge;
+		float charge;
 		final boolean sprintHit;
 		@Nullable
 		Entity target;
@@ -52,6 +53,14 @@ public final class AttackContext {
 	static boolean isMainHit(PlayerEntity player, Entity entity) {
 		State state = STATES.get(player);
 		return state != null && state.target == entity;
+	}
+
+	/** The attack is over: hits made outside {@code Player.attack} have no charge and count as full ones. */
+	public static void end(PlayerEntity player) {
+		State state = STATES.get(player);
+		if (state != null) {
+			state.charge = 1.0f;
+		}
 	}
 
 	/** True once per attack, for the hurt of the attack's own target (not sweeps or other damage). */

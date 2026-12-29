@@ -126,6 +126,11 @@ public enum WeaponType {
 		return twoHanded;
 	}
 
+	/** Whether its hits can sweep, which is what Sweeping Edge needs. */
+	public boolean sweeps() {
+		return this == SCIMITAR || this == GREATSWORD || this == GLAIVE || this == SCYTHE;
+	}
+
 	public WeaponAbility ability() {
 		return ability;
 	}

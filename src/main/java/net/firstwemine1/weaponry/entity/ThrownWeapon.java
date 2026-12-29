@@ -2,6 +2,7 @@ package net.firstwemine1.weaponry.entity;
 
 import javax.annotation.Nullable;
 
+import net.firstwemine1.weaponry.enchantment.ModEnchantments;
 import net.firstwemine1.weaponry.item.ModItems;
 import net.firstwemine1.weaponry.item.WeaponItem;
 import net.firstwemine1.weaponry.item.WeaponMaterial;
@@ -91,7 +92,7 @@ public class ThrownWeapon extends AbstractArrowEntity {
 		Entity owner = getOwner();
 		float amount = damage;
 		if (target instanceof LivingEntity) {
-			amount += EnchantmentHelper.getDamageBonus(weapon, ((LivingEntity) target).getMobType());
+			amount += EnchantmentHelper.getDamageBonus(weapon, ((LivingEntity) target).getMobType()) + ModEnchantments.damageBonus(weapon, target);
 		}
 		DamageSource source = DamageSource.thrown(this, owner == null ? this : owner);
 
@@ -102,6 +103,7 @@ public class ThrownWeapon extends AbstractArrowEntity {
 				LivingEntity thrower = (LivingEntity) owner;
 				EnchantmentHelper.doPostHurtEffects(living, thrower);
 				EnchantmentHelper.doPostDamageEffects(thrower, living);
+				ModEnchantments.afterHit(weapon, thrower, living);
 				if (!level.isClientSide()) {
 					WeaponItem.abilityOf(weapon).onThrownHit(weapon, living, thrower);
 				}

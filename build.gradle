@@ -219,10 +219,23 @@ minecraft {
                 }
             }
         }
+        // The rope dart and enchantment checks: ./gradlew runClientRopeDart.
+        clientRopeDart {
+            parent runs.client
+            workingDirectory project.file('build/run/clientRopeDart')
+            args '--username', 'Player1'
+            property 'weaponry.ropeDartE2E', 'true'
+            mods {
+                weaponry {
+                    source sourceSets.main
+                    source sourceSets.e2e
+                }
+            }
+        }
     }
 }
 
-tasks.matching { it.name in ['runClientE2E', 'runClientParasol', 'runClientBlowgun', 'runClientHoldTheLine'] }.configureEach { task ->
+tasks.matching { it.name in ['runClientE2E', 'runClientParasol', 'runClientBlowgun', 'runClientHoldTheLine', 'runClientRopeDart'] }.configureEach { task ->
     def options = file("build/run/${task.name.substring(3, 4).toLowerCase()}${task.name.substring(4)}/options.txt")
     doFirst {
         // Quiet, no first-launch screens, and a window in the background doesn't pause the game.
