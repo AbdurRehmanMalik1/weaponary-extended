@@ -30,6 +30,11 @@ public interface WeaponAbility {
 		return List.of();
 	}
 
+	/** Values for the {@code %s} in tooltip line {@code line}, for numbers that depend on the stack. */
+	default Object[] descriptionArgs(ItemStack stack, int line) {
+		return new Object[0];
+	}
+
 	/** Extra attribute modifiers on top of damage, speed and reach. */
 	default void addAttributes(ItemAttributeModifiers.Builder builder, WeaponMaterial material) {
 	}

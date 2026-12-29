@@ -79,6 +79,14 @@ loom {
 			programArgs "--username", "Player1"
 			vmArg "-Dweaponry.holdTheLineE2E=true"
 		}
+		clientRopeDart {
+			client()
+			source sourceSets.client
+			name "Client Rope Dart"
+			runDir "build/run/clientRopeDart"
+			programArgs "--username", "Player1"
+			vmArg "-Dweaponry.ropeDartE2E=true"
+		}
 	}
 }
 
@@ -121,6 +129,14 @@ afterEvaluate {
 	tasks.named("runClientHoldTheLine") {
 		classpath += sourceSets.gametest.runtimeClasspath
 		def options = file("build/run/clientHoldTheLine/options.txt")
+		doFirst {
+			options.parentFile.mkdirs()
+			options.text = "onboardAccessibility:false\npauseOnLostFocus:false\nsoundCategory_master:0.0\ntutorialStep:none\n"
+		}
+	}
+	tasks.named("runClientRopeDart") {
+		classpath += sourceSets.gametest.runtimeClasspath
+		def options = file("build/run/clientRopeDart/options.txt")
 		doFirst {
 			options.parentFile.mkdirs()
 			options.text = "onboardAccessibility:false\npauseOnLostFocus:false\nsoundCategory_master:0.0\ntutorialStep:none\n"

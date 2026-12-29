@@ -13,14 +13,16 @@
 			"net.firstwemine1.weaponry.test.CaltropsGameTest",
 			"net.firstwemine1.weaponry.test.StilettoGameTest",
 			"net.firstwemine1.weaponry.test.BlowgunGameTest",
-			"net.firstwemine1.weaponry.test.HoldTheLineGameTest"
+			"net.firstwemine1.weaponry.test.HoldTheLineGameTest",
+			"net.firstwemine1.weaponry.test.EnchantmentGameTest"
 		],
 		"client": [
 			"net.firstwemine1.weaponry.test.CrossbowClientE2E",
 			"net.firstwemine1.weaponry.test.PoseScreenshots",
 			"net.firstwemine1.weaponry.test.ParasolClientE2E",
 			"net.firstwemine1.weaponry.test.BlowgunClientE2E",
-			"net.firstwemine1.weaponry.test.HoldTheLineClientE2E"
+			"net.firstwemine1.weaponry.test.HoldTheLineClientE2E",
+			"net.firstwemine1.weaponry.test.RopeDartClientE2E"
 		]
 	},
 	"depends": {
