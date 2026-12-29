@@ -124,7 +124,7 @@ public class WeaponItem extends TieredItem {
 	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
 		int lines = type.ability().description().size();
 		for (int i = 0; i < lines; i++) {
-			tooltip.add(new TranslatableComponent(tooltipKey(type, i)).withStyle(ChatFormatting.GRAY));
+			tooltip.add(new TranslatableComponent(tooltipKey(type, i), type.ability().descriptionArgs(stack, i)).withStyle(ChatFormatting.GRAY));
 		}
 		if (type.twoHanded()) {
 			tooltip.add(new TranslatableComponent(TWO_HANDED_TOOLTIP_KEY).withStyle(ChatFormatting.DARK_GRAY));

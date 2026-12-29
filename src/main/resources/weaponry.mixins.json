@@ -7,6 +7,8 @@
 		"AbstractHorseMixin",
 		"CrossbowCategoryMixin",
 		"CrossbowItemMixin",
+		"EnchantedAttackMixin",
+		"EnchantedMobAttackMixin",
 		"ItemStackMixin",
 		"LivingEntityAccessor",
 		"LivingEntityMixin",
@@ -14,9 +16,9 @@
 		"ParasolPlayerMixin",
 		"PlayerMixin",
 		"RapidEnchantmentMixin",
+		"WalkNodeEvaluatorMixin",
 		"WeaponDiggerCategoryMixin",
-		"WeaponEnchantmentCategoryMixin",
-		"WalkNodeEvaluatorMixin"
+		"WeaponEnchantmentCategoryMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
